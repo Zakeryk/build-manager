@@ -1,0 +1,24 @@
+partdown 3
+part "Hand sink faucet" {
+  material "Chrome-plated brass" (density: 8400 kg/m3)
+  color "#dfe3e6"
+  bought
+  designation "Bar faucet, 4 in centers, two handles, chrome"
+  // rough: Scaled from the photos.
+  // Deck plate
+  sketch base_plan on xy { base = rect(6 inch, 2 inch, corner: 0.6 inch) }
+  base = extrude(base_plan, 0.8 inch)
+  top_edge = fillet(edges(base.top, base.sides), 0.2 inch)
+  // Handles
+  sketch post_plan on xy(0.7 inch) { posts = circle(d: 1.2 inch, center: [-2 inch, 0]) + circle(d: 1.2 inch, center: [2 inch, 0]) + circle(d: 1.1 inch) }
+  posts = extrude(post_plan, 1.3 inch)
+  sketch lever_plan on xy(1.6 inch) { levers = rect(0.4 inch, 1.7 inch, center: [-2 inch, -0.8 inch], corner: 0.15 inch) + rect(0.4 inch, 1.7 inch, center: [2 inch, -0.8 inch], corner: 0.15 inch) }
+  levers = extrude(lever_plan, 0.25 inch)
+  // Swing spout over the bowl
+  spout = tube(along: [[0, 0, 1.8 inch], [0, 0, 3.6 inch], [0, -5.4 inch, 4 inch], [0, -5.4 inch, 2.8 inch]], d: 0.6 inch, bend: 0.55 inch)
+  // Threaded inlets through the counter
+  sketch inlet_plan on xy { inlets = circle(d: 0.5 inch, center: [-2 inch, 0]) + circle(d: 0.5 inch, center: [2 inch, 0]) }
+  inlets = extrude(inlet_plan, 1.7 inch, down: true)
+  color inlets "#c79a3a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

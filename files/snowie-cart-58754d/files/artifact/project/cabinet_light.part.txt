@@ -1,0 +1,12 @@
+partdown 3
+part "Under-counter light" {
+  material "Aluminum and acrylic light" (density: 1500 kg/m3)
+  color "#c9cccd"
+  bought
+  designation "Stick-on motion-sensor LED light bar, about 10 x 1.25 x 0.6 in"
+  // rough: Scaled from the photos.
+  sketch plan on xy { bar = rect(10 inch, 1.25 inch, corner: 0.15 inch) }
+  bar = extrude(plan, 0.6 inch, down: true)
+  color bar.bottom "#f6f6f2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Hinge, door leaf" {
+  material "6061-T6"
+  color "#b7bbbe"
+  bought
+  designation ""
+  // rough: Comes with the hinge's frame leaf. Leaf thickness and widths behind the trim are assumed.
+  param length = 24 inch in 4..40 inch "Length"
+  let pairs = floor(length / 2 inch)
+  // Leaf welded behind the door
+  sketch knuckle_plan on xy(1 inch) {
+    barrel = circle(d: 0.5 inch) - circle(d: 0.27 inch)
+    tongue = rect(0.36 inch, 0.12 inch, center: [0.3 inch, 0.235 inch])
+    one = barrel + tongue
+  }
+  knuckle = extrude(knuckle_plan, 0.98 inch)
+  more_knuckles = repeat(knuckle, count: pairs, by: [0, 0, 2 inch])
+  sketch leaf_plan on xy { leaf = rect(1.7 inch, 0.115 inch, center: [1.2 inch, 0.2365 inch]) }
+  leaf = extrude(leaf_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

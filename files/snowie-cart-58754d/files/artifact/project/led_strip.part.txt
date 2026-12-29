@@ -1,0 +1,17 @@
+partdown 3
+part "Backlight strip" {
+  material "Aluminum and acrylic light" (density: 1500 kg/m3)
+  color "#f0e0c2"
+  bought
+  designation "LED strip, about 13 ft, round the inside of the lit customer panel"
+  // rough: Only parts of the strip show in the photos.
+  // Runs along the bottom and top of the panel
+  sketch low_plan on xy(76.25 inch) { low = path([-28 inch, 13.1052 inch], arc([28 inch, 13.1052 inch], through: [0, 15.075 inch]), line([28 inch, 13.287 inch]), arc([-28 inch, 13.287 inch], through: [0, 15.255 inch])) }
+  low_run = extrude(low_plan, 0.12 inch)
+  sketch high_plan on xy(91.13 inch) { high = path([-28 inch, 13.1052 inch], arc([28 inch, 13.1052 inch], through: [0, 15.075 inch]), line([28 inch, 13.287 inch]), arc([-28 inch, 13.287 inch], through: [0, 15.255 inch])) }
+  high_run = extrude(high_plan, 0.12 inch)
+  // Uprights that join them
+  sketch ends_plan on xy(76.25 inch) { ends = rect(0.15 inch, 0.17 inch, center: [27.9 inch, 13.2102 inch]) + rect(0.15 inch, 0.17 inch, center: [-27.9 inch, 13.2102 inch]) }
+  ends = extrude(ends_plan, 15 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

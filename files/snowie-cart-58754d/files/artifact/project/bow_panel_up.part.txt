@@ -1,0 +1,14 @@
+partdown 3
+part "Upper customer panel" {
+  material "Translucent white acrylic" (density: 1190 kg/m3)
+  color "#eef0f1"
+  made by cnc_router then "vinyl wrap" then "cold bend"
+  or made by saw then "vinyl wrap" then "cold bend"
+  designation "Translucent white acrylic 1/8 in, blue vinyl face with cut logo, 60.10 x 18.25 in cut flat"
+  // rough: Acrylic or polycarbonate can't be told from the photos. Thickness assumed.
+  // Panel sprung round the bowed frame, blue on its outer face
+  sketch plan on xy(74.625 inch) { panel = path([-29.9375 inch, 13.125 inch], arc([29.9375 inch, 13.125 inch], through: [0, 15.375 inch]), line([29.9375 inch, 13.2514 inch]), arc([-29.9375 inch, 13.2514 inch], through: [0, 15.5 inch])) }
+  panel = extrude(plan, 18.25 inch)
+  color panel.side(seg[2]) "#1b4565"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

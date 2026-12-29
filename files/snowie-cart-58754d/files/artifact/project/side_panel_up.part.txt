@@ -1,0 +1,14 @@
+partdown 3
+part "Upper end panel" {
+  material "Translucent white acrylic" (density: 1190 kg/m3)
+  color "#eef0f1"
+  made by cnc_router then "vinyl wrap"
+  or made by saw then "vinyl wrap"
+  designation "Translucent white acrylic 1/8 in, blue vinyl face with cut logo"
+  // rough: Acrylic or polycarbonate can't be told from the photos. Thickness assumed.
+  // Flat panel outside the frame, blue on its outer face
+  sketch face on yz(29.9375 inch) { panel = rect(26.35 inch, 18.25 inch, center: [-0.07 inch, 83.75 inch]) }
+  panel = extrude(face, 0.125 inch)
+  color panel.right "#1b4565"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

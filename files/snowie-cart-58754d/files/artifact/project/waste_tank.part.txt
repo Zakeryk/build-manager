@@ -1,0 +1,30 @@
+partdown 3
+part "Waste water tank" {
+  material "Polyethylene" (density: 950 kg/m3)
+  color "#1583c4"
+  bought
+  designation "Portable blue waste tank, two wheels, about 36 x 15 x 11 in, roughly 25 gal"
+  // rough: Brand not readable. Size scaled from the photos. Drawn solid, so its weight here is not the empty tank's.
+  mass 20 lb
+  // Molded body
+  sketch body_plan on xy(6.85 inch) { body = polygon([[-24.1 inch, -9.2 inch], [-15.2 inch, -9.2 inch], [-14.4 inch, -11.6 inch], [12.3 inch, -11.6 inch], [12.3 inch, 3.2 inch], [-14.4 inch, 3.2 inch], [-15.2 inch, 0.9 inch], [-24.1 inch, 0.9 inch]], corner: [2 inch, 0.8 inch, 0.8 inch, 2 inch, 2 inch, 0.8 inch, 0.8 inch, 2 inch]) }
+  body = extrude(body_plan, 10.75 inch)
+  soft = fillet(edges(body.top + body.bottom, body.sides), 1 inch)
+  // Hand hold at the end, above and below the grab bar
+  sketch grip_plan on xz(7.4 inch) { grips = rect(3 inch, 4.3 inch, center: [11.8 inch, 15.9 inch], corner: 0.4 inch) + rect(3 inch, 4.6 inch, center: [11.8 inch, 8.7 inch], corner: 0.4 inch) }
+  grips = cut(grip_plan, depth: 6.6 inch)
+  // Shallow ribs on the top
+  sketch rib_plan on body.top { ribs = slot(from: [-10 inch, -8.5 inch], to: [3 inch, -8.5 inch], width: 0.9 inch) + slot(from: [-10 inch, 0.2 inch], to: [3 inch, 0.2 inch], width: 0.9 inch) }
+  ribs = cut(rib_plan, depth: 0.2 inch)
+  // Drain spout
+  sketch spout_plan on body.top { spout = circle(d: 1.1 inch, center: [9 inch, -5.7 inch]) }
+  spout = extrude(spout_plan, 0.5 inch)
+  // Black fill cap
+  sketch cap_plan on body.top { cap = circle(d: 3.4 inch, center: [-21 inch, -4.2 inch]) }
+  cap = extrude(cap_plan, 0.8 inch)
+  color cap "#1d1f21"
+  // Axle
+  sketch axle_plan on xz(11.5 inch) { axle = circle(d: 0.5 inch, center: [-19.8 inch, 11.05 inch]) }
+  axle = extrude(axle_plan, 14.6 inch, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Shelf sheet" {
+  material "5052-H32 aluminum" (density: 2680 kg/m3)
+  color "#d6dadd"
+  made by laser then weld
+  or made by plasma then weld
+  designation "5052 aluminum sheet 1/8 in"
+  // rough: Sheet thickness assumed. Openings are placed from the photos.
+  param t = 0.125 inch in 0.06..0.25 inch "Sheet thickness"
+  // Shelf with openings for both posts, the three-bowl sink, the drain hose and the power cord
+  sketch plan on xy(26 inch) {
+    edge = path([-29.79 inch, -13.25 inch], line([29.79 inch, -13.25 inch]), line([29.79 inch, 13.0057 inch]), arc([-29.79 inch, 13.0057 inch], through: [0, 15.235 inch]))
+    openings = circle(d: 3.54 inch, center: [-26.5 inch, 0]) + circle(d: 3.54 inch, center: [26.5 inch, 0]) + rect(20.4 inch, 10.4 inch, center: [-13.2 inch, -5.7 inch]) + circle(d: 1.6 inch, center: [20.75 inch, -6.1 inch]) + circle(d: 1.75 inch, center: [-26.4 inch, -4.6 inch])
+    sheet = edge - openings
+  }
+  sheet = extrude(plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

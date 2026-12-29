@@ -1,0 +1,14 @@
+partdown 3
+part "Water inlet coupling" {
+  material "360 brass"
+  color "#c69a3c"
+  bought
+  designation "Brass quick-connect coupling with hose to the pump"
+  // rough: Hangs loose in the photos. Size scaled.
+  // Coupling, hanging from its hose
+  sketch half on xz { body = polygon([[0, -1 inch], [0.25 inch, -1 inch], [0.45 inch, -0.6 inch], [0.45 inch, 0], [0.6 inch, 0], [0.6 inch, 0.8 inch], [0.4 inch, 1 inch], [0.4 inch, 1.6 inch], [0, 1.6 inch]]) }
+  body = revolve(half, axis: y)
+  hose = tube(along: spline([[0, 0, 1.4 inch], [0, 0.3 inch, 2.6 inch], [0.6 inch, 0.9 inch, 3 inch], [1.7 inch, 1.2 inch, 3 inch]]), d: 0.5 inch)
+  color hose "#e4e4dc"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

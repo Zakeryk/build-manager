@@ -1,0 +1,19 @@
+partdown 3
+part "Three-bowl sink" {
+  material "304 stainless"
+  color "#cfd2d3"
+  bought
+  designation "Drop-in three-compartment sink, 21.5 x 12 in, bowls 5.5 x 10 x 5 in, stainless"
+  // rough: All sizes are scaled from the photos.
+  // Rim on the shelf
+  sketch rim_plan on xy(26.125 inch) { rim = rect(21.5 inch, 12 inch, corner: 0.7 inch, center: [-13.2 inch, -5.7 inch]) }
+  rim = extrude(rim_plan, 0.06 inch)
+  // Three bowls hanging through the shelf
+  sketch bowls_plan on xy(21.2 inch) { bowls = rect(5.6 inch, 10.1 inch, corner: 1.2 inch, center: [-20.3 inch, -5.7 inch]) + rect(5.6 inch, 10.1 inch, corner: 1.2 inch, center: [-13.2 inch, -5.7 inch]) + rect(5.6 inch, 10.1 inch, corner: 1.2 inch, center: [-6.1 inch, -5.7 inch]) }
+  bowls = extrude(bowls_plan, 4.95 inch)
+  sketch hollow_plan on rim.top { hollow = rect(5.5 inch, 10 inch, corner: 1.15 inch, center: [-20.3 inch, -5.7 inch]) + rect(5.5 inch, 10 inch, corner: 1.15 inch, center: [-13.2 inch, -5.7 inch]) + rect(5.5 inch, 10 inch, corner: 1.15 inch, center: [-6.1 inch, -5.7 inch]) }
+  hollows = cut(hollow_plan, depth: 4.93 inch)
+  sketch drain_plan on xy(21.2 inch) { drains = circle(d: 1.2 inch, center: [-20.3 inch, -5.7 inch]) + circle(d: 1.2 inch, center: [-13.2 inch, -5.7 inch]) + circle(d: 1.2 inch, center: [-6.1 inch, -5.7 inch]) }
+  drains = cut(drain_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

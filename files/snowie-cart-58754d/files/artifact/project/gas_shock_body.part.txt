@@ -1,0 +1,19 @@
+partdown 3
+part "Gas shock, 90 lb" {
+  material "1018 steel"
+  color "#1f2124"
+  bought
+  designation "Gas spring, 90 lb, 23.6 in (600 mm) stroke, 51.2 in extended, 27.6 in compressed; confirm from the label"
+  // rough: The 90 lb force was given. One in each post, its sizes and its mounting are assumed, since it is hidden in the tube.
+  param length = 27 inch in 15..30 inch "Body length"
+  // Foot that stands on the deck
+  sketch pad on xy { pad = circle(d: 1.4 inch) }
+  foot = extrude(pad, 0.3 inch)
+  // Cylinder, 28 mm
+  sketch wall on xy(0.3 inch) { wall = circle(d: 28 mm) }
+  body = extrude(wall, length - 0.3 inch)
+  // Bore that the rod slides in
+  sketch bore_plan on xy(length) { bore = circle(d: 0.58 inch) }
+  bore = cut(bore_plan, depth: 24.2 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

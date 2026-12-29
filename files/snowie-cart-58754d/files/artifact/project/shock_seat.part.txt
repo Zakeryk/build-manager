@@ -1,0 +1,23 @@
+partdown 3
+part "Gas shock seat" {
+  material "6061-T6"
+  color "#c4c8cc"
+  made by turn then drill then thread
+  or made by machine
+  designation "6061-T6 round bar 2.75 in, turned to 2.74 in, 1 in long"
+  // rough: Assumed. Nothing in the photos shows how the shock pushes on the post.
+  param od = 2.74 inch in 2..3 inch "Diameter"
+  // Plug that fits inside the post
+  sketch disc on xy { disc = circle(d: od) }
+  plug = extrude(disc, 1 inch)
+  // Off-center hole for the rod's stud, so that the rod clears the pin
+  stud_hole = hole(plug.bottom, at: [0.75 inch, 0], d: 0.33 inch, depth: 0.7 inch)
+  // Tapped holes for the two set screws, 60 degrees apart on the customer side
+  frame tap_side = place(origin: [od / 4, od * 0.4330127, 0.5 inch], z: [0.5, 0.8660254, 0])
+  sketch tap_plan on tap_side { tap = circle(d: 0.25 inch) }
+  tap = cut(tap_plan, depth: 0.6 inch)
+  tap_b = spin(tap, count: 2, step: 60 deg, about: z)
+  frame socket = place(origin: [0.75 inch, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = spin(place(origin: [0.74 inch, 1.2817 inch, 0.5 inch], z: [0.5, 0.8660254, 0], x: [0, 0, 1]), count: 2, step: 60 deg, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

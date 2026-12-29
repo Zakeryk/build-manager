@@ -1,0 +1,22 @@
+partdown 3
+part "Bowed square tube" {
+  material "6061-T6"
+  color "#c4c8cc"
+  made by saw then bend then weld
+  or made by laser then weld, material "6063-T52 aluminum" (density: 2700 kg/m3)
+  designation "Aluminum square tube 1.5 x 1.5 x 1/8 in, rolled the easy way to about 200 in radius"
+  // rough: The bow is 2 1/4 in, from the depth taped at the middle and at the end. Wall assumed 1/8 in.
+  param span = 59.875 inch in 50..64 inch "Span across the ends"
+  // The rolled outside shape, drawn about the center of the bow
+  let ro = 200.2925 inch
+  let half = span / 2
+  sketch outer on xy { bar = path([-half, sqrt(ro * ro - half * half)], arc([half, sqrt(ro * ro - half * half)], through: [0, ro]), line([half, sqrt((ro - 1.5 inch) * (ro - 1.5 inch) - half * half)]), arc([-half, sqrt((ro - 1.5 inch) * (ro - 1.5 inch) - half * half)], through: [0, ro - 1.5 inch])) }
+  bar = extrude(outer, 1.5 inch)
+  // The hollow inside, open at both ends
+  let far = half + 0.2 inch
+  let r1 = ro - 0.125 inch
+  let r2 = ro - 1.375 inch
+  sketch inner on xy(1.375 inch) { gap = path([-far, sqrt(r1 * r1 - far * far)], arc([far, sqrt(r1 * r1 - far * far)], through: [0, r1]), line([far, sqrt(r2 * r2 - far * far)]), arc([-far, sqrt(r2 * r2 - far * far)], through: [0, r2])) }
+  hollow = cut(inner, depth: 1.25 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

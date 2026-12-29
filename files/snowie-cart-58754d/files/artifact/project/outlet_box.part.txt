@@ -1,0 +1,18 @@
+partdown 3
+part "Four-outlet box" {
+  material "Steel electrical box" (density: 2500 kg/m3)
+  color "#b9bdc0"
+  bought
+  designation "Two-gang surface box, stainless plate, duplex outlets (one with a switch)"
+  // rough: Ratings can't be read from the photos.
+  // Box on the end panel, facing into the cart
+  sketch box_plan on yz { box = rect(4.2 inch, 4.2 inch, corner: 0.2 inch) }
+  box = extrude(box_plan, 1.9 inch)
+  sketch plate_plan on box.right { plate = rect(4.6 inch, 4.5 inch, corner: 0.15 inch) }
+  plate = extrude(plate_plan, 0.08 inch)
+  // White outlet faces
+  sketch outlets_plan on plate.right { outlets = repeat(circle(d: 1.3 inch), at: grid(center: [0, 0], count: [2, 2], step: [1.8 inch, 1.55 inch])) }
+  outlets = extrude(outlets_plan, 0.06 inch)
+  color outlets "#f4f4f1"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

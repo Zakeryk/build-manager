@@ -1,0 +1,10 @@
+partdown 3
+part "Power cord, sliding end" {
+  material "Rubber cord" (density: 1300 kg/m3)
+  color "#1d1f21"
+  bought
+  designation ""
+  // rough: Comes with the power cord. A real cord bends: here its slack feeds straight down through the counter as the top lowers.
+  cord = tube(along: [[-26.4 inch, -4.38 inch, 36.5 inch], [-26.4 inch, -4.38 inch, 76.4 inch]], d: 0.36 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

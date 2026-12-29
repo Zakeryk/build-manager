@@ -1,0 +1,11 @@
+partdown 3
+part "Power adapter" {
+  material "Power adapter" (density: 1500 kg/m3)
+  color "#232527"
+  bought
+  designation "Plug-in DC power adapter, black, about 5.4 x 2.2 x 1.4 in"
+  // rough: Its label isn't readable.
+  sketch plan on xy { box = rect(2 inch, 5 inch, corner: 0.2 inch) }
+  box = extrude(plan, 1.4 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

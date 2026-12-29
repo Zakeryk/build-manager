@@ -1,0 +1,17 @@
+partdown 3
+part "Fresh water tank" {
+  material "Polyethylene" (density: 950 kg/m3)
+  color "#f1f1ec"
+  bought
+  designation "White fresh water tank, about 18 x 5.5 x 15.5 in, roughly 6 gal"
+  // rough: Partly hidden in the photos, so its length is a guess. Drawn solid, so its weight here is not the empty tank's.
+  mass 6 lb
+  // Upright tank with its back top corner sloped off
+  sketch side_view on yz(-14 inch) { side = polygon([[9 inch, 6.77 inch], [14.4 inch, 6.77 inch], [14.4 inch, 17.8 inch], [11.6 inch, 22.3 inch], [9 inch, 22.3 inch]], corner: 0.5 inch) }
+  tank = extrude(side_view, 18 inch)
+  // Hose fitting
+  sketch port_plan on tank.right { port = circle(d: 1 inch, center: [10.3 inch, 20.6 inch]) }
+  port = extrude(port_plan, 1.4 inch)
+  color port "#c9c7bf"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

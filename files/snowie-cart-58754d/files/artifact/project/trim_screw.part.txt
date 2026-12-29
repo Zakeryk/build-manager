@@ -1,0 +1,18 @@
+partdown 3
+part "Trim screw" {
+  material "304 stainless"
+  color "#a9adb0"
+  bought
+  designation "1/4-20 x 1 in flat socket-head screw, stainless, with washer and nut"
+  // rough: Size assumed. Only the head is drawn. The shank and nut go through the panel into the frame.
+  // Low head on the trim's face
+  sketch head_plan on xy { head = circle(d: 0.5 inch) }
+  head = extrude(head_plan, 0.05 inch)
+  // Hex socket
+  sketch socket_plan on head.top { socket = ngon(6, across: 0.16 inch) }
+  socket = cut(socket_plan, depth: 0.04 inch)
+  // Start of the shank, inside the trim's hole
+  sketch shank_plan on head.bottom { shank = circle(d: 0.24 inch) }
+  shank = extrude(shank_plan, 0.1 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

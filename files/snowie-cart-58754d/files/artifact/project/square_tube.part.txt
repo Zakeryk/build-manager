@@ -1,0 +1,14 @@
+partdown 3
+part "Square tube" {
+  material "6061-T6"
+  color "#c4c8cc"
+  made by saw then weld
+  or made by laser then weld, material "6063-T52 aluminum" (density: 2700 kg/m3)
+  designation "Aluminum square tube 1.5 x 1.5 x 1/8 in, {length:in} in long"
+  // rough: 1.5 in outside is scaled from the photos; the 1/8 in wall is assumed.
+  param length = 24 inch in 1..80 inch "Cut length"
+  // The hollow section, sawn square
+  sketch section on xy { ring = rect(1.5 inch, 1.5 inch, corner: 0.06 inch) - rect(1.25 inch, 1.25 inch) }
+  tube = extrude(section, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

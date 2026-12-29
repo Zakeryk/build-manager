@@ -1,0 +1,13 @@
+partdown 3
+part "Fresh tank bracket" {
+  material "304 stainless"
+  color "#aeb1b1"
+  made by laser then bend then weld
+  or made by shear then bend then weld
+  designation "Stainless sheet 16 ga, bent"
+  // rough: Only its end shows, so its length is a guess.
+  // Strap round the foot of the tank
+  sketch plan on xy(6.75 inch) { strap = polygon([[-14.3 inch, 8.93 inch], [4.07 inch, 8.93 inch], [4.07 inch, 12 inch], [4.01 inch, 12 inch], [4.01 inch, 8.99 inch], [-14.3 inch, 8.99 inch]]) }
+  strap = extrude(plan, 4 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

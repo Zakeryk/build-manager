@@ -1,0 +1,15 @@
+partdown 3
+part "Gas shock rod" {
+  material "1018 steel"
+  color "#cfd3d6"
+  bought
+  designation ""
+  // rough: Comes with the gas shock. Its stud end is assumed.
+  // Polished rod, 14 mm, hanging from the seat
+  sketch rod_plan on xy { rod = circle(d: 14 mm) }
+  rod = extrude(rod_plan, 24.9 inch, down: true)
+  // Stud that locates it in the seat
+  sketch stud_plan on xy { stud = circle(d: 0.3125 inch) }
+  stud = extrude(stud_plan, 0.6 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

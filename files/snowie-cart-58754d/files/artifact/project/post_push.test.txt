@@ -1,0 +1,50 @@
+{
+ "title": "Push on the cabinet (edited)",
+ "format": "5.161",
+ "target": 3,
+ "maxDeflection": "25.4 mm",
+ "body": "post_l",
+ "inputs": [
+  "cabinet_roof.zmax - sleeve_l.zmax",
+  "sleeve_l.zmax - post_l.zmin",
+  "cabinet_roof.mass + cabinet_floor.mass"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d68n6hr2166136261;axis=z;parts=052wr,1,0 0oir1,1,0 1zjbw,1,0 2r3wg,2,0 2udv9,2,0 33pw4,2,0 3r31i,1,0 4c8sb,1,0 4irsy,2,0 5umna,4,0 65b1l,1,0 6ezcz,1,0 6i3dk,1,0 6qbvy,2,0 7hb31,1,0 7wsfg,1,0 7yuzb,2,1 9qu36,1,0 a0af6,1,0 ba0td,1,1 bujrx,1,0 c0rif,1,0 cb6nl,1,0 ctha6,1,0 dm20w,2,0 dndv1,1,0 doyrv,2,1 e3lfp,2,0 ebecv,1,0 ecidm,1,0 eudcc,1,0 fow92,1,0 gwjpa,4,0 ipcxe,2,1 j0kpu,4,0 j1yyp,3,0 k9qfd,1,0 kemqk,2,0 kxb9l,1,0 l7bb7,4,0 lo9bw,1,0 lsj8o,1,0 m4l0j,2,1 ma1ak,1,0 mdqwj,2,0 n0dmm,1,0 nfz5l,4,0 nmpqx,2,0 ph4t5,2,0 ptadt,2,0 ptkum,2,0 ptybn,2,1 qdov8,2,0 qev5n,1,0 qq0z7,2,0 rmzuk,23,0 s93i0,1,0 tp2r7,1,0 tt9uj,3,0 u01z6,1,0 upq4g,1,0 vetlw,2,0 wa1pi,1,0 whboj,1,0 wl5m0,1,0 x9esh,1,0 xady6,1,0 xw69c,5,0 y45tl,1,0 z2nuh,128,0 zo081,1,0 zszn6,2,0;7yuzb:contact=-38.1,38.1,-38.1,38.1 -38.1,38.1,-38.1,38.1 0,1193.8,784.2,1193.8;ba0td:contact=-38.1,38.1,-38.1,38.1 -38.1,38.1,-38.1,38.1 0,1193.8,885.8,889;doyrv:contact=-38.1,38.1,-38.1,38.1 -38.1,38.1,-38.1,38.1 0,1193.8,90.2,188;ipcxe:contact=-38.1,38.1,-8.2,8.2 -38.1,38.1,-38.1,38.1 0,1193.8,827.9,842.2;m4l0j:contact=-38.1,38.1,-38.1,38.1 -38.1,38.1,-38.1,38.1 0,1193.8,0,225.4;ptybn:contact=-38.1,38.1,-15.2,15.2 -38.1,38.1,-38.1,38.1 0,1193.8,170.8,204.8;m4l0j:material=6061-T6;doyrv:material=Shock cord;cabinet_roof.zmax - sleeve_l.zmax @ cabinet_roof.zmax:mm1:2359.025 sleeve_l.zmax:mm1:1235.075 @ cabinet_roof.zmax-sleeve_l.zmax=1123.95;sleeve_l.zmax - post_l.zmin @ sleeve_l.zmax:mm1:1235.075 post_l.zmin:mm1:1009.65 @ sleeve_l.zmax-post_l.zmin=225.425;cabinet_roof.mass + cabinet_floor.mass @ cabinet_roof.mass:g1:9151.231 cabinet_floor.mass:g1:9029.965 @ cabinet_roof.mass+cabinet_floor.mass=18181.2;m4l0j:layout=189000,673.1,673.3,0,-306.4,76.2,76.2,1193.8;7yuzb:layout=99900,673.1,673.1,0,1065.2,76.2,76.2,1193.8;ba0td:layout=1100000,0,673.1,26.7,887.4,76.2,76.2,1193.8;65b1l:layout=1100000,0,673.1,26.7,1347.8,76.2,76.2,1193.8;making=gasb16;weighed=1fckbe0,qhhciq 1kv9ju6,qhhciq;#=5zfra3",
+  "touches": "0=1;0:m4l0j=1;0:doyrv=0.46;1=1;1:7yuzb=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d68n6hr2166136261;axis=z;solid=1426543166;strength=3673184331;up=[0,0,1];asked=1060722456;seconds=7",
+  "edges": "6ovs1x=z 0~225.43 0~1193.8 near min0:194.96 min:0|pin_hole hole [0,1,0] from [-5.07,-38.1,194.96] to [5.07,-34.56,205.09] 0t7z-m3x4-99-b5h6-@84p7"
+ },
+ "partBox": [
+  [-38.1,-38.1,0],
+  [38.1,38.1,1193.8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Lower sleeve",
+   "faces": [
+    "tube convex [0,0,1] from [-38.1,-38.1,0] to [38.1,38.1,1193.8] 0t7z-lpm3-314-@f8kf"
+   ],
+   "between": {
+    "z": [0,"225.43 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push and cabinet",
+   "faces": [
+    "tube flat [0,0,1] from [-38.1,-38.1,1193.8] to [38.1,38.1,1193.8] 0t7z-lpm3-13-@bvg0"
+   ],
+   "force": [0,"-3469.61286 N",0]
+  }
+ ],
+ "original": {
+  "mark": 3649753205,
+  "setup": "{\"title\":\"Push on the cabinet\",\"target\":3,\"maxDeflection_mm\":25.4,\"partBox\":[[-38.1,-38.1,0],[38.1,38.1,1193.8]],\"partUp\":[0,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"Lower sleeve\",\"faces\":[\"tube convex [0,0,1] from [-38.1,-38.1,0] to [38.1,38.1,1193.8] 0t7z-lpm3-314-@f8kf\"],\"between\":{\"z\":[0,225.43]}}],\"forces\":[{\"name\":\"Push and cabinet\",\"faces\":[\"tube flat [0,0,1] from [-38.1,-38.1,1193.8] to [38.1,38.1,1193.8] 0t7z-lpm3-13-@bvg0\"],\"newtons\":[0,444.822162,-533.786594]}],\"madeFor\":{\"loads\":\"source=d68n6hr2166136261;axis=z;parts=052wr,1,0 0oir1,1,0 1zjbw,1,0 2r3wg,2,0 2udv9,2,0 33pw4,2,0 3r31i,1,0 4c8sb,1,0 4irsy,2,0 5umna,4,0 65b1l,1,0 6ezcz,1,0 6i3dk,1,0 6qbvy,2,0 7hb31,1,0 7wsfg,1,0 7yuzb,2,1 9qu36,1,0 a0af6,1,0 ba0td,1,1 bujrx,1,0 c0rif,1,0 cb6nl,1,0 ctha6,1,0 dm20w,2,0 dndv1,1,0 doyrv,2,1 e3lfp,2,0 ebecv,1,0 ecidm,1,0 eudcc,1,0 fow92,1,0 gwjpa,4,0 ipcxe,2,1 j0kpu,4,0 j1yyp,3,0 k9qfd,1,0 kemqk,2,0 kxb9l,1,0 l7bb7,4,0 lo9bw,1,0 lsj8o,1,0 m4l0j,2,1 ma1ak,1,0 mdqwj,2,0 n0dmm,1,0 nfz5l,4,0 nmpqx,2,0 ph4t5,2,0 ptadt,2,0 ptkum,2,0 ptybn,2,1 qdov8,2,0 qev5n,1,0 qq0z7,2,0 rmzuk,23,0 s93i0,1,0 tp2r7,1,0 tt9uj,3,0 u01z6,1,0 upq4g,1,0 vetlw,2,0 wa1pi,1,0 whboj,1,0 wl5m0,1,0 x9esh,1,0 xady6,1,0 xw69c,5,0 y45tl,1,0 z2nuh,128,0 zo081,1,0 zszn6,2,0;7yuzb:contact=-38.1,38.1,-38.1,38.1 -38.1,38.1,-38.1,38.1 0,1193.8,784.2,1193.8;ba0td:contact=-38.1,38.1,-38.1,38.1 -38.1,38.1,-38.1,38.1 0,1193.8,885.8,889;doyrv:contact=-38.1,38.1,-38.1,38.1 -38.1,38.1,-38.1,38.1 0,1193.8,90.2,188;ipcxe:contact=-38.1,38.1,-8.2,8.2 -38.1,38.1,-38.1,38.1 0,1193.8,827.9,842.2;m4l0j:contact=-38.1,38.1,-38.1,38.1 -38.1,38.1,-38.1,38.1 0,1193.8,0,225.4;ptybn:contact=-38.1,38.1,-15.2,15.2 -38.1,38.1,-38.1,38.1 0,1193.8,170.8,204.8;m4l0j:material=6061-T6;doyrv:material=Shock cord;cabinet_roof.zmax - sleeve_l.zmax @ cabinet_roof.zmax:mm1:2359.025 sleeve_l.zmax:mm1:1235.075 @ cabinet_roof.zmax-sleeve_l.zmax=1123.95;sleeve_l.zmax - post_l.zmin @ sleeve_l.zmax:mm1:1235.075 post_l.zmin:mm1:1009.65 @ sleeve_l.zmax-post_l.zmin=225.425;cabinet_roof.mass + cabinet_floor.mass @ cabinet_roof.mass:g1:9151.231 cabinet_floor.mass:g1:9029.965 @ cabinet_roof.mass+cabinet_floor.mass=18181.2;m4l0j:layout=189000,673.1,673.3,0,-306.4,76.2,76.2,1193.8;7yuzb:layout=99900,673.1,673.1,0,1065.2,76.2,76.2,1193.8;ba0td:layout=1100000,0,673.1,26.7,887.4,76.2,76.2,1193.8;65b1l:layout=1100000,0,673.1,26.7,1347.8,76.2,76.2,1193.8;making=gasb16;weighed=1fckbe0,qhhciq 1kv9ju6,qhhciq;#=5zfra3\",\"touches\":\"0=1;0:m4l0j=1;0:doyrv=0.46;1=1;1:7yuzb=1\",\"edges\":\"6ovs1x=z 0~225.43 0~1193.8 near min0:194.96 min:0|pin_hole hole [0,1,0] from [-5.07,-38.1,194.96] to [5.07,-34.56,205.09] 0t7z-m3x4-99-b5h6-@84p7\"},\"format\":\"5.161\"}"
+ }
+}

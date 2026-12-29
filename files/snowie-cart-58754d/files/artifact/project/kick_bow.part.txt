@@ -1,0 +1,12 @@
+partdown 3
+part "Bowed panel cleat" {
+  material "6061-T6"
+  color "#c4c8cc"
+  made by saw then bend then weld
+  designation "Aluminum flat bar 1.5 x 1/8 in, rolled"
+  // rough: Seen only from inside, so it could be the leg of an angle.
+  // Upright strip that the bowed panel bolts to
+  sketch plan on xy(6.75 inch) { bar = path([-29.7 inch, 13.0293 inch], arc([29.7 inch, 13.0293 inch], through: [0, 15.245 inch]), line([29.7 inch, 13.1506 inch]), arc([-29.7 inch, 13.1506 inch], through: [0, 15.365 inch])) }
+  bar = extrude(plan, 1.5 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

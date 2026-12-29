@@ -1,0 +1,17 @@
+partdown 3
+part "Lower customer-side corner trim" {
+  material "5052-H32 aluminum" (density: 2680 kg/m3)
+  color "#b4b8bb"
+  made by laser then bend
+  or made by "press brake" then drill
+  designation "Aluminum sheet 1/8 in, bent to a 2 x 2 in angle, about 98 deg"
+  // rough: 2 in legs are scaled from the photos. Thickness is assumed.
+  // Opened-up angle that follows the end of the bow
+  sketch plan on xy(6.75 inch) { angle = polygon([[30.0625 inch, 11.342 inch], [30.1875 inch, 11.342 inch], [30.1875 inch, 13.342 inch], [28.2087 inch, 13.6322 inch], [28.1905 inch, 13.5086 inch], [30.0625 inch, 13.2345 inch]]) }
+  angle = extrude(plan, 31.875 inch)
+  side_holes = hole(angle.right, at: [[12.4 inch, 8 inch], [12.4 inch, 14.7 inch], [12.4 inch, 22.7 inch], [12.4 inch, 30.7 inch], [12.4 inch, 37.4 inch]], d: 0.266 inch, depth: 0.125 inch)
+  face_holes = hole(angle.side(edge[2]), at: [[29.1981 inch, 13.4871 inch, 8 inch], [29.1981 inch, 13.4871 inch, 14.7 inch], [29.1981 inch, 13.4871 inch, 22.7 inch], [29.1981 inch, 13.4871 inch, 30.7 inch], [29.1981 inch, 13.4871 inch, 37.4 inch]], d: 0.266 inch, depth: 0.12 inch)
+  frame side_seats = axis(side_holes, at: angle.right)
+  frame face_seats = axis(face_holes, at: angle.side(edge[2]))
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

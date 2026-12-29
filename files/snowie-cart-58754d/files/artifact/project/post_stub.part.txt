@@ -1,0 +1,19 @@
+partdown 3
+part "Upper post stub" {
+  material "6061-T6"
+  color "#b9bdc0"
+  made by saw then drill then weld
+  or made by laser then weld
+  designation "6061-T6 round tube 3.5 in OD x 3/16 in wall, {length:in} in long"
+  // rough: OD is scaled from the tape photo and the wall is assumed. 6061-T6 is stamped on this tube.
+  param length = 22.125 inch in 10..40 inch "Length"
+  param od = 3.5 inch in 2..5 inch "Outside diameter"
+  param wall = 0.1875 inch in 0.1..0.3 inch "Wall"
+  // Tube welded to the cabinet's roof and floor, hanging 4 in below it
+  sketch section on xy { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  stub = extrude(section, length)
+  // Cross hole for the bolt
+  frame bolt_side = place(origin: [0, -od / 2, 2 inch], z: [0, -1, 0])
+  bolt_hole = hole(bolt_side, at: [0, 0], d: 0.4 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Water pump" {
+  material "Pump" (density: 1800 kg/m3)
+  color "#2a2c2e"
+  bought
+  designation "Self-priming diaphragm water pump, about 8 x 4 in"
+  // rough: The label isn't readable, so its voltage and flow are unknown.
+  // Mounting foot under the board
+  sketch foot_plan on xy(25.28 inch) { foot = rect(4 inch, 4 inch, center: [4.4 inch, -3 inch], corner: 0.3 inch) }
+  foot = extrude(foot_plan, 0.4 inch, down: true)
+  // Motor
+  sketch motor_plan on yz(3.2 inch) { motor = circle(d: 2.8 inch, center: [-3 inch, 23.6 inch]) }
+  motor = extrude(motor_plan, 4.6 inch)
+  color motor "#b9bdc0"
+  // Pump head with its ports
+  sketch head_plan on yz(1.2 inch) { head = rect(3.8 inch, 3.6 inch, center: [-3 inch, 23.4 inch], corner: 0.4 inch) }
+  head = extrude(head_plan, 2.1 inch)
+  sketch port_plan on xz(4 inch) { ports = circle(d: 0.7 inch, center: [2.2 inch, 22.4 inch]) }
+  ports = extrude(port_plan, 1.4 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

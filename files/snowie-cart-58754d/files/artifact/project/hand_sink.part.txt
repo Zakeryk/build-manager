@@ -1,0 +1,12 @@
+partdown 3
+part "Round hand sink" {
+  material "304 stainless"
+  color "#cfd2d3"
+  bought
+  designation "Drop-in round bowl sink, 10.5 in rim, 5.5 in deep, stainless"
+  // rough: Rim measured against the tape. Depth is scaled from the photos.
+  // Thin spun bowl with a flat rim on the counter
+  sketch half on xz { shell = path([4.55 inch, 0], line([5.25 inch, 0]), line([5.2 inch, 0.09 inch]), line([4.45 inch, 0.09 inch]), arc([0.9 inch, -5.35 inch], through: [3.4 inch, -3.75 inch]), line([0.6 inch, -5.4 inch]), line([0.6 inch, -5.5 inch]), line([0.95 inch, -5.45 inch]), arc([4.55 inch, 0], through: [3.48 inch, -3.8 inch])) }
+  bowl = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

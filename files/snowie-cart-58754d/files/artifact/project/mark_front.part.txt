@@ -1,0 +1,16 @@
+partdown 3
+part "S mark, customer side" {
+  material "Holographic vinyl" (density: 1400 kg/m3)
+  color "#e3d6e6"
+  made by cut then "vinyl transfer"
+  or made by laser then "vinyl transfer"
+  designation "Iridescent cut vinyl, 20 in circle"
+  // rough: Traced from a 526-pixel image of the real mark, not from vector artwork. The rainbow sheen is shown as one color.
+  // Thin film that follows the bow
+  sketch film_plan on xy(-11 inch) { film = path([-12 inch, 15.1404 inch], arc([12 inch, 15.1404 inch], through: [0, 15.5 inch]), line([12 inch, 15.1605 inch]), arc([-12 inch, 15.1605 inch], through: [0, 15.52 inch])) }
+  film = extrude(film_plan, 22 inch)
+  // Trimmed to the circle-S mark, which reads right from the customer side
+  sketch art on xz { logo = mirror(import("snowie_s_mark.svg", width: 20 inch, at: [0, 0]), across: y) }
+  mark = cut(art, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

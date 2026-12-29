@@ -1,0 +1,17 @@
+partdown 3
+part "Tank wheel" {
+  material "Rubber on plastic hub" (density: 700 kg/m3)
+  color "#26282a"
+  bought
+  designation ""
+  // rough: Comes with the waste tank. 8.5 x 1.75 in, scaled from the photos.
+  // Tire, turned about y
+  sketch tire_plan on xz { tire = circle(d: 8.5 inch) - circle(d: 6 inch) }
+  tire = extrude(tire_plan, 1.75 inch, both: true)
+  tread = fillet(edges(tire.start + tire.end, tire.side(tire.rim)), 0.4 inch)
+  // White hub, dished
+  sketch hub_plan on xz { hub = circle(d: 6.05 inch) - circle(d: 0.52 inch) }
+  hub = extrude(hub_plan, 1 inch, both: true)
+  color hub "#f1f1ee"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

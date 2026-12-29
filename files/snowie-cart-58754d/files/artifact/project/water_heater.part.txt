@@ -1,0 +1,13 @@
+partdown 3
+part "Tankless water heater" {
+  material "Water heater" (density: 900 kg/m3)
+  color "#f0eee9"
+  bought
+  designation "Chronomite Instant-Flow tankless electric water heater, 9.5 x 6.4 x 2.75 in"
+  // rough: The name is read from its label, but the model number isn't readable. Size is a catalog guess.
+  // White housing under the board
+  sketch plan on xy(25.28 inch) { box = rect(6.4 inch, 9.5 inch, center: [12.6 inch, 2 inch], corner: 0.4 inch) }
+  box = extrude(plan, 2.75 inch, down: true)
+  soft = fillet(edges(box.bottom, box.sides), 0.35 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

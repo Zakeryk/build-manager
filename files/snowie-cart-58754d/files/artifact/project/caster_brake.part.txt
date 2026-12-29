@@ -1,0 +1,33 @@
+partdown 3
+part "Swivel caster with brake" {
+  material "Zinc-plated steel and rubber" (density: 4300 kg/m3)
+  color "#b9bec2"
+  bought
+  designation "Swivel plate caster, 4 x 2 in gray rubber wheel, 4 x 4.5 in plate, 5 1/8 in high, with wheel brake"
+  // rough: Brand and load rating can't be read. The 5 1/8 in height is a catalog size for this pattern.
+  // Mounting plate, with its top at the frame
+  sketch plate_plan on xy(-0.2 inch) { plate = rect(4.4 inch, 4 inch, corner: 0.2 inch) }
+  plate = extrude(plate_plan, 0.2 inch)
+  // Swivel race
+  sketch race_plan on xy(-0.75 inch) { race = circle(d: 3 inch) }
+  race = extrude(race_plan, 0.6 inch)
+  // Fork legs, leaning back to the axle
+  sketch leg_plan on xz(1.3 inch) { leg = polygon([[-1.3 inch, -0.6 inch], [1.3 inch, -0.6 inch], [-0.7 inch, -3.55 inch], [-1.9 inch, -3.55 inch]], corner: [0, 0, 0.5 inch, 0.5 inch]) }
+  leg_near = extrude(leg_plan, 0.16 inch)
+  leg_far = mirror(leg_near, across: xz)
+  sketch crown_plan on xy(-0.75 inch) { crown = rect(2.2 inch, 2.92 inch) }
+  crown = extrude(crown_plan, 0.16 inch)
+  // Axle bolt
+  sketch axle_plan on xz { axle = circle(d: 0.5 inch, center: [-1.3 inch, -3.125 inch]) }
+  axle = extrude(axle_plan, 3.3 inch, both: true)
+  // Rubber wheel, with rounded shoulders
+  sketch wheel_plan on xz { tread = circle(d: 4 inch, center: [-1.3 inch, -3.125 inch]) }
+  wheel = extrude(wheel_plan, 2 inch, both: true)
+  shoulders = fillet(edges(wheel.start + wheel.end, wheel.sides), 0.2 inch)
+  color wheel "#6f6b69"
+  color shoulders "#6f6b69"
+  // Brake lever over the wheel
+  sketch lever_plan on xz { lever = polygon([[-3.6 inch, -1.5 inch], [-1.7 inch, -0.9 inch], [-1.2 inch, -0.7 inch], [-1.2 inch, -0.55 inch], [-3.7 inch, -1.2 inch]]) }
+  lever = extrude(lever_plan, 1.6 inch, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
