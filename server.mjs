@@ -315,6 +315,21 @@ async function viewRoute(req, res) {
   if (!parts.length) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); return res.end(fs.readFileSync(path.join(HERE, 'public/index.html'), 'utf8').replace('<html ', '<html class="view" ')) }
   return sendFile(res, path.join(HERE, 'public'), parts.join('/'))
 }
+// BM_SITE=folder: write the look-only app as plain files for GitHub Pages, then stop.
+if (process.env.BM_SITE) {
+  const out = path.resolve(process.env.BM_SITE), ids = fs.readdirSync(BUILDS).filter(d => exists(path.join(BUILDS, d, 'build.json')))
+  await cloneDir(path.join(HERE, 'public'), out)
+  fs.writeFileSync(path.join(out, 'index.html'), fs.readFileSync(path.join(HERE, 'public/index.html'), 'utf8').replace('<html ', '<html class="view site" '))
+  fs.writeFileSync(path.join(out, '.nojekyll'), '')
+  fs.mkdirSync(path.join(out, 'api/builds'), { recursive: true })
+  writeJson(path.join(out, 'api/builds.json'), ids.map(id => forGuest(readJson(path.join(BUILDS, id, 'build.json')))))
+  for (const id of ids) {
+    const b = show(id); writeJson(path.join(out, `api/builds/${id}.json`), forGuest(b))
+    await cloneDir(path.join(BUILDS, id, 'files'), path.join(out, 'files', id, 'files'))
+    if (b.thumb) await clone(path.join(BUILDS, id, b.thumb), path.join(out, 'files', id, b.thumb))
+  }
+  process.exit(0)
+}
 // Wifi address only, so the share is not offered on other networks such as Tailscale.
 const HOST = SHARE ? process.env.BM_HOST ?? os.networkInterfaces().en0?.find(a => a.family === 'IPv4')?.address : '127.0.0.1'
 if (!HOST) { console.error('no wifi'); process.exit(1) }

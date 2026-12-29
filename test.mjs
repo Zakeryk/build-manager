@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import http from 'node:http'
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 
 const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'bm-'))), PORT = 8799, sid = '11111111-2222-4333-8444-555555555555'
 const work = path.join(tmp, "it's work"), proj = path.join(tmp, 'claude/projects/-work')
@@ -73,5 +73,13 @@ try {
   assert.equal(await (await see(`/files/${a.id}/files/spec.md`)).text(), 'two')
   for (const u of ['/api/sessions', `/files/${a.id}/build.json`, `/files/${a.id}/sessions/${sid}/transcript.md`, `/files/${a.id}/files/..%2fsessions%2f${sid}%2ftranscript.md`, `/files/${a.id}/files/..%2fbuild.json`]) assert.equal((await see(u)).status, 404, u)
   for (const [method, u] of [['POST', `/api/builds/${a.id}/open`], ['PATCH', `/api/builds/${a.id}`], ['DELETE', `/api/builds/${a.id}/files/spec.md`]]) assert.equal((await see(u, { method })).status, 403)
+
+  // Website: plain files, no sessions, cost or paths
+  const site = path.join(tmp, 'site')
+  execFileSync('node', [new URL('server.mjs', import.meta.url).pathname], { env: { ...process.env, BM_BUILDS: path.join(tmp, 'builds'), BM_SITE: site } })
+  const one = JSON.parse(fs.readFileSync(path.join(site, `api/builds/${a.id}.json`)))
+  assert.equal(one.name, 'Snowie Cart'); for (const k of ['cost', 'path', 'sessions', 'artifact']) assert.ok(!(k in one), k)
+  assert.equal(fs.readFileSync(path.join(site, `files/${a.id}/files/spec.md`), 'utf8'), 'two')
+  assert.ok(!fs.readdirSync(site, { recursive: true }).some(f => /session|transcript|\.trash/.test(f)))
   console.log('all good')
 } finally { share?.kill(); srv.kill(); fs.rmSync(tmp, { recursive: true, force: true }) }

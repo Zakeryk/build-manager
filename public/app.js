@@ -1,6 +1,7 @@
 const $ = id => document.getElementById(id)
 const STATUSES = ['idea', 'design', 'build', 'done']
-const VIEW = document.documentElement.classList.contains('view') // the wifi share: look, don't touch
+const VIEW = document.documentElement.classList.contains('view') // wifi share or website: look, don't touch
+const DATA = document.documentElement.classList.contains('site') ? '.json' : '' // the website has files, no server
 let builds = [], current = null, status = null, viewer = null, viewing = 0
 
 function el(tag, props = {}, ...kids) {
@@ -13,12 +14,12 @@ let toastTimer
 function toast(msg) { $('toast').textContent = msg; ($('detail').open ? $('picker').open ? $('picker') : $('detail') : document.body).append($('toast')); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').textContent = '', 5000) }
 async function api(method, url, body, type) {
   const raw = body instanceof Blob
-  const r = await fetch('/api/' + url, { method, headers: { 'x-build-manager': '1', ...(body && { 'content-type': type ?? (raw ? 'application/octet-stream' : 'application/json') }) }, body: raw ? body : body && JSON.stringify(body) })
+  const r = await fetch(`api/${url}${DATA}`, { method, headers: { 'x-build-manager': '1', ...(body && { 'content-type': type ?? (raw ? 'application/octet-stream' : 'application/json') }) }, body: raw ? body : body && JSON.stringify(body) })
   const d = await r.json(); if (!r.ok) throw Error(d.error); return d
 }
 const guard = fn => async (...a) => { try { return await fn(...a) } catch (e) { toast(e.message) } }
 const enc = encodeURIComponent
-const fileUrl = (b, ...p) => `/files/${[b.id, ...p].map(enc).join('/')}`
+const fileUrl = (b, ...p) => `files/${[b.id, ...p].map(enc).join('/')}`
 const thumb = b => b.thumb ? el('img', { src: `${fileUrl(b, b.thumb)}?${enc(b.updated ?? '')}`, alt: '' }) : b.name[0].toUpperCase()
 const size = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.ceil(n / 1e3) + ' KB'
 const day = s => new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })

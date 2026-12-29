@@ -2,6 +2,8 @@
 
 Fabrication builds in one place: photo, client, person, status, cost, files, Claude 3D link.
 
+**[Open the builds](https://zakeryk.github.io/build-manager/)**
+
 ## Builds
 ### Snowie Cart
 [![Snowie Cart, customer side](builds/snowie-cart-58754d/thumb.jpg)](builds/snowie-cart-58754d/files/artifact/project)
@@ -18,6 +20,8 @@ Needs [Node](https://nodejs.org) 22 or newer.
 
 ## Get and send changes
 Each build is a folder in `builds/`. `git pull` before you start. When done: `git add builds`, `git commit`, `git push`.
+
+`publish.command` updates the website with whatever is committed.
 
 Claude sessions stay on your own computer and are never uploaded.
 
