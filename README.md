@@ -2,6 +2,12 @@
 
 Fabrication builds in one place: photo, client, person, status, cost, files, Claude 3D link.
 
+## Builds
+### Snowie Cart
+[![Snowie Cart, customer side](builds/snowie-cart-58754d/thumb.jpg)](builds/snowie-cart-58754d/files/artifact/project)
+
+[Design files](builds/snowie-cart-58754d/files/artifact/project) · [Cut list, buying list and build steps](builds/snowie-cart-58754d/files/artifact/project/build_it.tab.txt)
+
 ## Run it
 Needs [Node](https://nodejs.org) 22 or newer.
 
