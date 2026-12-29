@@ -1,0 +1,13 @@
+partdown 3
+part "Latch strike tab" {
+  material "5052-H32 aluminum" (density: 2680 kg/m3)
+  color "#c4c8cc"
+  made by laser then weld
+  or made by saw then weld
+  designation "Aluminum 1/8 in, 4.5 x 1.25 in"
+  // rough: Scaled from the photos.
+  // Trapezoid tab on the front rail that the latch hooks behind
+  sketch face on xz { tab = polygon([[-2.25 inch, 0], [2.25 inch, 0], [1.2 inch, -1.2 inch], [-1.2 inch, -1.2 inch]]) }
+  tab = extrude(face, 0.12 inch, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

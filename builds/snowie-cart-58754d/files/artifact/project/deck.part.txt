@@ -1,0 +1,14 @@
+partdown 3
+part "Base deck" {
+  material "5052-H32 aluminum" (density: 2680 kg/m3)
+  color "#d6dadd"
+  made by laser then weld
+  or made by plasma then weld
+  designation "5052 aluminum sheet 1/8 in"
+  // rough: Sheet thickness assumed.
+  param t = 0.125 inch in 0.06..0.25 inch "Sheet thickness"
+  // Same outline as the base frame, with the bowed customer side
+  sketch plan on xy(6.625 inch) { sheet = path([-30.375 inch, -13.25 inch], line([30.375 inch, -13.25 inch]), line([30.375 inch, 13.463 inch]), arc([-30.375 inch, 13.463 inch], through: [0, 15.775 inch])) }
+  sheet = extrude(plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

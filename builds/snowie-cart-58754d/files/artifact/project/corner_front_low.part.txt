@@ -1,0 +1,17 @@
+partdown 3
+part "Lower door-side corner trim" {
+  material "5052-H32 aluminum" (density: 2680 kg/m3)
+  color "#b4b8bb"
+  made by laser then bend
+  or made by saw then drill, material "6061-T6"
+  designation "Aluminum angle 2 x 2 x 1/8 in"
+  // rough: 2 in legs are measured off the tape photo. Thickness is assumed.
+  // Angle over the corner of the frame and the end panel
+  sketch plan on xy(6.75 inch) { angle = polygon([[28.1875 inch, -13.375 inch], [30.1875 inch, -13.375 inch], [30.1875 inch, -11.375 inch], [30.0625 inch, -11.375 inch], [30.0625 inch, -13.25 inch], [28.1875 inch, -13.25 inch]]) }
+  angle = extrude(plan, 31.875 inch)
+  side_holes = hole(angle.right, at: [[-12.4 inch, 8 inch], [-12.4 inch, 14.7 inch], [-12.4 inch, 22.7 inch], [-12.4 inch, 30.7 inch], [-12.4 inch, 37.4 inch]], d: 0.266 inch, depth: 0.125 inch)
+  front_holes = hole(angle.front, at: [[29 inch, 8 inch], [29 inch, 14.7 inch], [29 inch, 22.7 inch], [29 inch, 30.7 inch], [29 inch, 37.4 inch]], d: 0.266 inch, depth: 0.125 inch)
+  frame side_seats = axis(side_holes, at: angle.right)
+  frame front_seats = axis(front_holes, at: angle.front)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

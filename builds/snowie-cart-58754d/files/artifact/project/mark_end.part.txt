@@ -1,0 +1,13 @@
+partdown 3
+part "S mark, cabinet ends" {
+  material "Holographic vinyl" (density: 1400 kg/m3)
+  color "#e3d6e6"
+  made by cut then "vinyl transfer"
+  or made by laser then "vinyl transfer"
+  designation "Iridescent cut vinyl, 9.25 in circle"
+  // rough: Traced from a 526-pixel image of the real mark, not from vector artwork. The rainbow sheen is shown as one color.
+  // Circle-S mark, from the real mark
+  sketch art on yz { logo = import("snowie_s_mark.svg", width: 9.25 inch, at: [0, 0]) }
+  mark = extrude(art, 0.02 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

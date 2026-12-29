@@ -1,0 +1,11 @@
+partdown 3
+part "Seat set screw" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+  designation "Set screw 1/4-20 x 5/8 in, stainless"
+  // rough: Assumed. It sits flush, so that the post still slides in the sleeve.
+  sketch plan on xy { shank = circle(d: 0.25 inch) }
+  shank = extrude(plan, 0.625 inch, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

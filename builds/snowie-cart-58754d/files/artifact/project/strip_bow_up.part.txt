@@ -1,0 +1,17 @@
+partdown 3
+part "Upper customer trim strip" {
+  material "5052-H32 aluminum" (density: 2680 kg/m3)
+  color "#b4b8bb"
+  made by laser then bend
+  or made by shear then drill then bend
+  designation "Aluminum flat 2 x 1/8 in, 56.4 in long, sprung to the bow"
+  // rough: 2 in width is scaled from the photos.
+  // Curved strip along the panel's edge, drawn about the center of the bow
+  sketch plan on xy { strip = path([-28.1787 inch, 198.4267 inch], arc([28.1787 inch, 198.4267 inch], through: [0, 200.4175 inch]), line([28.1787 inch, 198.5529 inch]), arc([-28.1787 inch, 198.5529 inch], through: [0, 200.5425 inch])) }
+  strip = extrude(plan, 2 inch)
+  frame seats = spin(place(origin: [25.9272 inch, 198.8595 inch, 1 inch], z: [0.129285, 0.991607, 0], x: [0.991607, -0.129285, 0]), count: 7, step: 2.47610 deg, about: z)
+  frame first = place(origin: [25.9272 inch, 198.8595 inch, 1 inch], z: [0.129285, 0.991607, 0])
+  first_hole = hole(first, at: [0, 0], d: 0.266 inch, depth: 0.12 inch)
+  more_holes = spin(first_hole, count: 7, step: 2.47610 deg, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

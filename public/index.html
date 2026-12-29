@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Builds</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
+<header>
+  <input id="search" type="search" aria-label="Search name, client or person">
+  <div id="filters" role="group" aria-label="Status"></div>
+  <button id="add" class="round" aria-label="New build" title="New build">+</button>
+</header>
+<main id="grid"></main>
+<dialog id="detail" aria-label="Build"></dialog>
+<dialog id="picker" aria-label="Pull a Claude session"></dialog>
+<div id="toast" role="alert"></div>
+<script type="module" src="app.js"></script>
+</html>

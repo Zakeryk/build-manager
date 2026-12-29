@@ -1,0 +1,14 @@
+partdown 3
+part "Lower end panel" {
+  material "Aluminum composite panel" (density: 1500 kg/m3)
+  color "#b9bcc0"
+  made by cnc_router then "vinyl wrap"
+  or made by saw then "vinyl wrap"
+  designation "Aluminum composite panel 1/8 in, blue vinyl face"
+  // rough: The panel's core and thickness are assumed. Inside it shows bare metal.
+  // Flat panel outside the frame, blue on its outer face
+  sketch face on yz(29.9375 inch) { panel = rect(26.35 inch, 31.875 inch, center: [-0.07 inch, 22.6875 inch]) }
+  panel = extrude(face, 0.125 inch)
+  color panel.right "#1b4565"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

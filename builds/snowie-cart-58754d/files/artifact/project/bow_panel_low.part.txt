@@ -1,0 +1,14 @@
+partdown 3
+part "Lower customer panel" {
+  material "Aluminum composite panel" (density: 1500 kg/m3)
+  color "#b9bcc0"
+  made by cnc_router then "vinyl wrap" then "cold bend"
+  or made by saw then "vinyl wrap" then "cold bend"
+  designation "Aluminum composite panel 1/8 in, blue vinyl face, 60.10 x 31.88 in cut flat"
+  // rough: The panel's core and thickness are assumed. Inside it shows bare metal.
+  // Panel sprung round the bowed frame, blue on its outer face
+  sketch plan on xy(6.75 inch) { panel = path([-29.9375 inch, 13.125 inch], arc([29.9375 inch, 13.125 inch], through: [0, 15.375 inch]), line([29.9375 inch, 13.2514 inch]), arc([-29.9375 inch, 13.2514 inch], through: [0, 15.5 inch])) }
+  panel = extrude(plan, 31.875 inch)
+  color panel.side(seg[2]) "#1b4565"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

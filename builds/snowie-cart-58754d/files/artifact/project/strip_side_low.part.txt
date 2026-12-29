@@ -1,0 +1,15 @@
+partdown 3
+part "Lower end trim strip" {
+  material "5052-H32 aluminum" (density: 2680 kg/m3)
+  color "#b4b8bb"
+  made by laser
+  or made by shear then drill
+  designation "Aluminum flat 2 x 1/8 in, 22.7 in long"
+  // rough: 2 in width is scaled from the photos.
+  // Flat strip along the panel's edge
+  sketch face on yz(30.0625 inch) { strip = rect(22.677 inch, 2 inch, center: [-0.0165 inch, 1 inch]) }
+  strip = extrude(face, 0.125 inch)
+  holes = hole(strip.right, at: [[-10 inch, 1 inch], [-3.4 inch, 1 inch], [3.4 inch, 1 inch], [10 inch, 1 inch]], d: 0.266 inch, depth: 0.125 inch)
+  frame seats = axis(holes, at: strip.right)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

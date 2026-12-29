@@ -1,0 +1,21 @@
+partdown 3
+part "Hinge, frame leaf and pin" {
+  material "6061-T6"
+  color "#b7bbbe"
+  bought
+  designation "Continuous hinge, 1/2 in knuckle, 1 in pitch, aluminum with stainless pin, {length:in} in long"
+  // rough: Leaf thickness and widths behind the trim are assumed.
+  param length = 24 inch in 4..40 inch "Length"
+  let pairs = floor(length / 2 inch)
+  // Leaf that butts against the corner trim
+  sketch knuckle_plan on xy {
+    barrel = circle(d: 0.5 inch)
+    tongue = rect(0.375 inch, 0.12 inch, center: [-0.1925 inch, 0.23 inch])
+    one = barrel + tongue
+  }
+  knuckle = extrude(knuckle_plan, 0.98 inch)
+  more_knuckles = repeat(knuckle, count: pairs, by: [0, 0, 2 inch])
+  sketch leaf_plan on xy { leaf = rect(0.15 inch, 0.12 inch, center: [-0.305 inch, 0.235 inch]) + circle(d: 0.25 inch) }
+  leaf = extrude(leaf_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

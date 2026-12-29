@@ -1,0 +1,18 @@
+partdown 3
+part "White counter skin" {
+  material "White HDPE" (density: 960 kg/m3)
+  color "#f3f3f0"
+  made by cnc_router then glue
+  or made by router then glue, material "FRP sheet" (density: 1500 kg/m3)
+  designation "White plastic sheet 1/8 in"
+  // rough: The white plastic and its thickness are assumed. It may be FRP or laminate.
+  param t = 0.125 inch in 0.06..0.5 inch "Skin thickness"
+  // White work surface, bonded over the counter sheet
+  sketch plan on xy(38.5 inch) {
+    edge = path([-29.9 inch, -13.25 inch], line([29.9 inch, -13.25 inch]), line([29.9 inch, 13.1003 inch]), arc([-29.9 inch, 13.1003 inch], through: [0, 15.345 inch]))
+    openings = circle(d: 3.54 inch, center: [-26.5 inch, 0]) + circle(d: 3.54 inch, center: [26.5 inch, 0]) + circle(d: 9.5 inch, center: [20.75 inch, -6.1 inch]) + circle(d: 1.75 inch, center: [-26.4 inch, -4.6 inch]) + circle(d: 0.6 inch, center: [18.75 inch, 0.6 inch]) + circle(d: 0.6 inch, center: [22.75 inch, 0.6 inch])
+    skin = edge - openings
+  }
+  skin = extrude(plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

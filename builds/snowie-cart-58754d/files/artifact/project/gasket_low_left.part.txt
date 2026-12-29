@@ -1,0 +1,12 @@
+partdown 3
+part "Lower left door seal" {
+  material "Black hook-and-loop tape" (density: 700 kg/m3)
+  color "#1d1f21"
+  bought
+  designation "Black adhesive strip 1 in wide, 1/8 in thick, 86 in long"
+  // rough: It looks like felt or loop tape. Drawn squashed to 3/32 in, as it is with the door shut.
+  // Strip along the top, bottom and meeting edge of the door's inner face
+  sketch face on xz(-0.175 inch) { strip = rect(27.34 inch, 1 inch, center: [14.07 inch, 32.5 inch]) + rect(27.34 inch, 1 inch, center: [14.07 inch, 0.5 inch]) + rect(1 inch, 33 inch, center: [27.24 inch, 16.5 inch]) }
+  strip = extrude(face, 0.094 inch, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

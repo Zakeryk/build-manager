@@ -1,0 +1,12 @@
+partdown 3
+part "Cord grommet" {
+  material "ABS"
+  color "#1d1f21"
+  bought
+  designation "Desk grommet, 1 3/4 in hole, black"
+  // rough: Size scaled from the photos.
+  // Ring in the sheet's hole, with a flange on top
+  sketch half on xz { ring = polygon([[0.55 inch, -0.5 inch], [0.85 inch, -0.5 inch], [0.85 inch, 0], [1.05 inch, 0], [1.05 inch, 0.1 inch], [0.55 inch, 0.1 inch]]) }
+  ring = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

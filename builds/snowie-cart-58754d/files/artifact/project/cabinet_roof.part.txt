@@ -1,0 +1,16 @@
+partdown 3
+part "Cabinet roof" {
+  material "5052-H32 aluminum" (density: 2680 kg/m3)
+  color "#d6dadd"
+  made by laser then weld
+  or made by plasma then weld
+  designation "5052 aluminum sheet 1/8 in"
+  // rough: Sheet thickness assumed.
+  param t = 0.125 inch in 0.06..0.25 inch "Sheet thickness"
+  // Bowed sheet
+  sketch plan on xy(92.75 inch) {
+    edge = path([-29.92 inch, -13.25 inch], line([29.92 inch, -13.25 inch]), line([29.92 inch, 13.1074 inch]), arc([-29.92 inch, 13.1074 inch], through: [0, 15.355 inch]))
+  }
+  sheet = extrude(plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

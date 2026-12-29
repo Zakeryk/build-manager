@@ -1,0 +1,16 @@
+partdown 3
+part "Post bolt" {
+  material "1018 steel"
+  color "#aeb3b7"
+  bought
+  designation "Hex bolt 3/8-16 x 4 1/2 in, with nut"
+  // rough: Size assumed.
+  // Shank along y through the stub and the tube
+  sketch shank_plan on xz(1.8 inch) { shank = circle(d: 0.375 inch) }
+  shank = extrude(shank_plan, 4 inch, down: true)
+  sketch head_plan on xz(1.76 inch) { head = ngon(6, across: 0.5625 inch) }
+  head = extrude(head_plan, 0.24 inch)
+  sketch nut_plan on xz(-1.76 inch) { nut = ngon(6, across: 0.5625 inch) }
+  nut = extrude(nut_plan, 0.32 inch, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

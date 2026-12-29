@@ -1,0 +1,11 @@
+partdown 3
+part "Canopy light" {
+  material "Aluminum and acrylic light" (density: 1500 kg/m3)
+  color "#f4f5f3"
+  bought
+  designation "LED strip light under the cabinet, about 50 in long"
+  // rough: Length and width scaled from the photos.
+  sketch plan on xy { bar = rect(50 inch, 1 inch, corner: 0.1 inch) }
+  bar = extrude(plan, 0.35 inch, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Hose barb elbow" {
+  material "Black nylon" (density: 1140 kg/m3)
+  color "#26282a"
+  bought
+  designation "Barbed elbow 3/4 in, black nylon"
+  // rough: Size scaled from the photos.
+  // From +x round to +z
+  sketch run_plan on yz { run = circle(d: 1 inch) }
+  run = extrude(run_plan, 1 inch)
+  sketch branch_plan on xy(-0.5 inch) { branch = circle(d: 0.86 inch) }
+  branch = extrude(branch_plan, 1.38 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

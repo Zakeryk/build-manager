@@ -1,0 +1,18 @@
+partdown 3
+part "Drain hoses" {
+  material "Clear PVC hose" (density: 1300 kg/m3)
+  color "#dfe5e6"
+  bought
+  designation "Clear PVC hose, 3/4 in ID x 1 in OD, about 3 1/2 ft in 4 pieces"
+  // rough: Size and path are taken from the photos. A real hose hangs a little differently.
+  // Straight pieces between the fittings under the three-bowl sink
+  sketch s0 on yz(-19.3 inch) { hose = circle(d: 0.95 inch, center: [-5.7 inch, 19 inch]) }
+  hose_0 = extrude(s0, 5.1 inch)
+  sketch s1 on yz(-12.2 inch) { hose = circle(d: 0.95 inch, center: [-5.7 inch, 19 inch]) }
+  hose_1 = extrude(s1, 5.1 inch)
+  sketch s2 on yz(-5.1 inch) { hose = circle(d: 0.95 inch, center: [-5.7 inch, 19 inch]) }
+  hose_2 = extrude(s2, 13.1 inch)
+  // Long piece up through the shelf to the hand sink
+  rise = tube(along: spline([[10.04 inch, -5.7 inch, 19 inch], [11.2 inch, -5.7 inch, 19 inch], [14.5 inch, -5.7 inch, 19.2 inch], [18.6 inch, -5.9 inch, 21.4 inch], [20.5 inch, -6.1 inch, 24.6 inch], [20.75 inch, -6.1 inch, 28 inch], [20.75 inch, -6.1 inch, 31.8 inch]]), d: 0.95 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

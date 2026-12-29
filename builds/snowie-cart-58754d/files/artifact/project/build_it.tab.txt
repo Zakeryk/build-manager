@@ -1,0 +1,1835 @@
+{
+ "title": "Build it",
+ "about": "Cut lists, a buying list and the build order",
+ "show": "build",
+ "format": "4.161",
+ "buy": [
+  {
+   "name": "6061-T6 square tube, 1.5 × 1.5 × 1/8 in, 20 ft",
+   "size": [
+    "240 in",
+    "1.5 in",
+    "1.5 in"
+   ],
+   "color": "#c9cdd0",
+   "kerf": "0.125 in",
+   "holdable": [
+    "6 in",
+    0
+   ],
+   "pieces": [
+    "square_tube.part",
+    {
+     "part": "bowed_tube.part",
+     "size": [
+      "66 in",
+      "1.5 in"
+     ]
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the square tube",
+     "note": "Label each piece with its name as you mark it.\nBowed pieces are left 66 in long for rolling.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Cut the square tube",
+    "note": "Clamp the tube and support its far end.\nDeburr both ends of every piece.",
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "6061-T6 round tube, 3 1/2 in OD × 3/16 in wall, 12 ft",
+   "size": [
+    "144 in",
+    "3.5 in",
+    "3.5 in"
+   ],
+   "color": "#c9cdd0",
+   "kerf": "0.125 in",
+   "holdable": [
+    "6 in",
+    0
+   ],
+   "pieces": [
+    "post_sleeve.part",
+    "post_stub.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the sleeves and stubs",
+     "note": "Two sleeves carry the counter. Two stubs hang from the cabinet.",
+     "do": "tape_measure"
+    },
+    "title": "Cut the sleeves and stubs",
+    "note": "Keep the ends square. Deburr inside and out.",
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "6061-T6 round tube, 3 in OD × 1/8 in wall, 10 ft",
+   "size": [
+    "120 in",
+    "3 in",
+    "3 in"
+   ],
+   "color": "#c9cdd0",
+   "kerf": "0.125 in",
+   "holdable": [
+    "6 in",
+    0
+   ],
+   "pieces": [
+    "post_tube.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the two posts",
+     "note": "Check that the 3 in tube slides in the sleeves before you cut.",
+     "do": "tape_measure"
+    },
+    "title": "Cut the two posts",
+    "note": "Keep the ends square and deburr them.",
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "6061-T6 flat bar, 1 1/2 × 1/8 in, 12 ft",
+   "size": [
+    "144 in",
+    "1.5 in",
+    "0.125 in"
+   ],
+   "color": "#c9cdd0",
+   "kerf": "0.125 in",
+   "holdable": [
+    "6 in",
+    0
+   ],
+   "pieces": [
+    "kick_side.part",
+    "kick_bow.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the kick bars",
+     "note": "One long bar follows the bow. Two short ones go at the ends.",
+     "do": "tape_measure"
+    },
+    "title": "Cut the kick bars",
+    "note": "Trim the bowed one to fit after rolling.",
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "{material} sheet, 1/8 in, 5 × 10 ft",
+   "parts": [
+    "deck.part",
+    "shelf_sheet.part",
+    "counter_sheet.part",
+    "cabinet_floor.part",
+    "cabinet_roof.part",
+    "corner_front_low.part",
+    "corner_back_low.part",
+    "corner_front_up.part",
+    "corner_back_up.part",
+    "strip_side_low.part",
+    "strip_side_up.part",
+    "strip_bow_low.part",
+    "strip_bow_up.part",
+    "strike_tab.part"
+   ],
+   "count": "{sheets}",
+   "note": "For the decks, trim and strikes"
+  },
+  {
+   "name": "3003 aluminum diamond plate, 1/8 in, 5 × 10 ft",
+   "parts": [
+    "door_low_left.part",
+    "door_low_right.part",
+    "door_up_left.part",
+    "door_up_right.part"
+   ],
+   "count": 1,
+   "note": "For the four doors: two blanks 27.34 × 33 in and two 27.34 × 17.15 in. Run the lugs the same way on all."
+  },
+  {
+   "name": "Aluminum composite panel, 1/8 in, 4 × 8 ft",
+   "parts": [
+    "side_panel_low.part",
+    "bow_panel_low.part"
+   ],
+   "count": 2
+  },
+  {
+   "name": "Translucent white acrylic, 1/8 in, 4 × 8 ft",
+   "parts": [
+    "side_panel_up.part",
+    "bow_panel_up.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "White HDPE sheet, 1/8 in, 4 × 8 ft",
+   "parts": [
+    "counter_skin.part"
+   ],
+   "count": "{sheets}"
+  },
+  {
+   "name": "OSB, 23/32 in, 2 × 4 ft",
+   "size": [
+    "48 in",
+    "24 in",
+    "0.71 in"
+   ],
+   "color": "#c9a56b",
+   "turn": true,
+   "holdable": [
+    "12 in",
+    "4 in"
+   ],
+   "pieces": [
+    "equipment_board.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the equipment board",
+     "note": "One board carries the pump and heater.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Cut the equipment board",
+    "note": "Clamp the sheet down and wear eye protection.",
+    "do": {
+     "tool": "circular_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "304 stainless sheet, 16 ga, 12 × 24 in",
+   "parts": [
+    "tank_bracket.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Blue wrap vinyl film, 54 in wide",
+   "count": 1,
+   "note": "About 5 yards, for the six end and customer panels"
+  },
+  {
+   "name": "Iridescent cut vinyl with transfer tape, 24 in wide",
+   "count": 1,
+   "note": "About 3 yards, for the logos and wordmark. Cut from the artwork file."
+  },
+  {
+   "name": "3/8-16 × 1 in hex bolt, washers and lock nut, zinc-plated",
+   "count": 16,
+   "note": "Four per caster. Check against the caster plate's holes."
+  },
+  {
+   "name": "1/4 in aluminum blind rivet, 3/8 in grip",
+   "count": 30,
+   "note": "For the frame side of the hinges"
+  },
+  {
+   "name": "Adhesive rated for polyethylene",
+   "count": 2,
+   "note": "Cartridges, for the white counter skin. Ordinary contact cement won't hold HDPE."
+  },
+  {
+   "name": "Clear food-grade silicone",
+   "count": 1,
+   "note": "Tube, for both sink rims and faucets"
+  },
+  {
+   "name": "Aluminum TIG or MIG filler, 4043",
+   "count": 1,
+   "note": "One small spool or tube"
+  },
+  {
+   "name": "3/8 in water tubing and quick-connect fittings",
+   "count": 1,
+   "note": "About 25 ft, pump to heater to both faucets. Not in the model."
+  },
+  {
+   "name": "Supply cord, plug, wire connectors and strain reliefs",
+   "count": 1,
+   "note": "An electrician picks the size from the heater's label and the total load. Not in the model."
+  },
+  {
+   "name": "GFCI protection for every circuit on the cart",
+   "count": 1,
+   "note": "Goes at the supply end. An electrician picks the type and rating. Not in the model."
+  },
+  {
+   "name": "In-use wet-location outlet covers",
+   "count": 3,
+   "note": "Two for the four-outlet boxes and one for the cabinet outlet. Not in the model."
+  },
+  {
+   "name": "Ground wire, lugs and hardware for the metal frame",
+   "count": 1,
+   "note": "For the base and the removable cabinet. An electrician picks the size. Not in the model."
+  },
+  {
+   "name": "Stainless wood screws, #10 × 5/8 in",
+   "count": 12,
+   "note": "For the board, pump and heater"
+  }
+ ],
+ "tools": [
+  "Band saw or chop saw for aluminum",
+  "TIG or MIG welder set up for aluminum",
+  "Tube roller",
+  "Press brake",
+  "Laser or a cutting shop",
+  "CNC router or panel saw",
+  "Drill and step bits",
+  "Rivet gun",
+  "Hex keys and wrenches",
+  "Tape measure, square and clamps",
+  "Vinyl squeegee and heat gun"
+ ],
+ "inputs": [
+  "square_tube.material = 6061-T6"
+ ],
+ "cut": {
+  "laser": {
+   "sheet": [
+    "120 in",
+    "60 in"
+   ],
+   "margin": "0.25 in"
+  },
+  "cnc_router": {
+   "sheet": [
+    "96 in",
+    "48 in"
+   ],
+   "margin": "0.25 in"
+  }
+ },
+ "making": [
+  {
+   "parts": [
+    "bowed_tube.part"
+   ],
+   "inputs": [
+    "method = Saw and bend"
+   ],
+   "steps": [
+    {
+     "title": "Roll the bowed rails",
+     "note": "Roll all five alike, to about a 200 in radius: 2 1/4 in of bow over 60 in.\nCheck each against the laser-cut deck, then trim its ends to match.",
+     "do": {
+      "tool": "slip_roll",
+      "does": "bend",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "kick_bow.part"
+   ],
+   "inputs": [
+    "method = Saw and bend"
+   ],
+   "steps": [
+    {
+     "title": "Roll the bowed kick bar",
+     "note": "Match it to the bowed rail.",
+     "do": {
+      "tool": "slip_roll",
+      "does": "bend",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "post_sleeve.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Drill the sleeve pin holes",
+     "note": "13/32 in hole, 1 in from the top, through both walls.",
+     "do": {
+      "tool": "drill_press",
+      "on": "pin_hole",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "post_tube.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Drill the post holes",
+     "note": "Slide the post in its sleeve and drill the lower hole through the sleeve's, so they line up.\nMark the top one now and drill it during assembly.",
+     "do": {
+      "tool": "drill_press",
+      "on": "pin_hole + bolt_hole",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "post_stub.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Drill the stub bolt holes",
+     "note": "13/32 in hole, 2 in from the bottom, through both walls.",
+     "do": {
+      "tool": "drill_press",
+      "on": "bolt_hole",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "kick_side.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Drill the side kick bars",
+     "note": "Drill four 1/4 in holes to match the screws in the end trim.",
+     "do": {
+      "tool": "drill",
+      "at": [
+       [
+        "29.925 in",
+        "-10 in",
+        "7.5 in"
+       ],
+       [
+        "29.925 in",
+        "-3.4 in",
+        "7.5 in"
+       ],
+       [
+        "29.925 in",
+        "3.4 in",
+        "7.5 in"
+       ],
+       [
+        "29.925 in",
+        "10 in",
+        "7.5 in"
+       ]
+      ],
+      "from": "+x",
+      "d": "0.266 in",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "corner_front_low.part",
+    "corner_front_up.part",
+    "corner_back_low.part",
+    "corner_back_up.part"
+   ],
+   "inputs": [
+    "method = Laser and bend"
+   ],
+   "steps": [
+    {
+     "title": "Bend the corner trims",
+     "note": "Door-side corners are square. Customer-side ones open to about 98°.\nThe other two trims are mirror images.",
+     "do": {
+      "tool": "press_brake",
+      "does": "bend",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "strip_bow_low.part",
+    "strip_bow_up.part"
+   ],
+   "inputs": [
+    "method = Laser and bend"
+   ],
+   "steps": [
+    {
+     "title": "Curve the customer trim strips",
+     "note": "Spring each strip round the bow by hand. Roll it lightly if it fights you.",
+     "do": {
+      "tool": "slip_roll",
+      "does": "bend",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tank_bracket.part"
+   ],
+   "inputs": [
+    "method = Laser and bend"
+   ],
+   "steps": [
+    {
+     "title": "Bend the tank bracket",
+     "note": "One right-angle bend. Check it against your tank first.",
+     "do": {
+      "tool": "press_brake",
+      "does": "bend",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "side_panel_low.part",
+    "side_panel_up.part"
+   ],
+   "inputs": [
+    "method = CNC router"
+   ],
+   "steps": [
+    {
+     "title": "Wrap the end panels in blue",
+     "note": "Clean the face, lay the film from one edge and squeegee outward.\nOn the lit panels, cut the logo out of the film.",
+     "do": {
+      "tool": "squeegee",
+      "does": "vinyl wrap",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bow_panel_low.part",
+    "bow_panel_up.part"
+   ],
+   "inputs": [
+    "method = CNC router"
+   ],
+   "steps": [
+    {
+     "title": "Wrap the customer panels in blue",
+     "note": "Cut flat, they are 60.1 in long: 31.88 in tall for the lower one and 18.25 in for the upper.\nWrap them flat, before bending.",
+     "do": {
+      "tool": "squeegee",
+      "does": "vinyl wrap",
+      "on": "all",
+      "color": "#1b4565"
+     }
+    },
+    {
+     "title": "Try the panels round the bow",
+     "note": "Bend each gently by hand, with a helper. The trim holds it later.",
+     "do": {
+      "tool": "hand",
+      "does": "cold bend",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mark_end.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Cut and weed the vinyl",
+     "note": "The model's S mark was traced from an image, so cut from the vector artwork if you have it.",
+     "do": {
+      "tool": "craft_cutter",
+      "does": "cut",
+      "on": "outline + through"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mark_front.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Cut and weed the vinyl",
+     "note": "The model's S mark was traced from an image, so cut from the vector artwork if you have it.",
+     "do": {
+      "tool": "craft_cutter",
+      "does": "cut",
+      "on": "outline + through"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "word_front.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Cut and weed the vinyl",
+     "note": "The model uses the real wordmark outline. Confirm the size on the cart first.",
+     "do": {
+      "tool": "craft_cutter",
+      "does": "cut",
+      "on": "outline + through"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Weld the base frame",
+   "note": "Clamp the outer rails to a flat table, square up, then add the inner rails.\nTack all round before you weld.",
+   "moves": [
+    {
+     "add": "base_left",
+     "on": "base_front",
+     "from": "+y"
+    },
+    {
+     "add": "base_right",
+     "on": "base_front",
+     "from": "+y"
+    },
+    {
+     "add": "base_bow",
+     "on": "base_left",
+     "from": "+y"
+    },
+    {
+     "add": "base_long_front",
+     "on": "base_left",
+     "from": "+z"
+    },
+    {
+     "add": "base_long_back",
+     "on": "base_left",
+     "from": "+z"
+    },
+    {
+     "add": "base_mid_a",
+     "on": "base_front",
+     "from": "+z"
+    },
+    {
+     "add": "base_mid_b",
+     "on": "base_long_front",
+     "from": "+z"
+    },
+    {
+     "add": "base_mid_c",
+     "on": "base_long_back",
+     "from": "+z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    }
+   ]
+  },
+  {
+   "title": "Weld on the deck",
+   "note": "Line up the front edge, then stitch weld from below.",
+   "moves": [
+    {
+     "add": "deck",
+     "on": "base_front",
+     "from": "+z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    }
+   ]
+  },
+  {
+   "title": "Weld on the kick bars",
+   "note": "Set them on the deck, where the panels will screw to them.",
+   "moves": [
+    {
+     "add": [
+      "kick_left",
+      "kick_right"
+     ],
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "kick_bow",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the casters",
+   "note": "Braked casters go on the door side.\nDrill the rails through the caster plates.",
+   "moves": [
+    {
+     "add": [
+      "caster_fl",
+      "caster_fr",
+      "caster_bl",
+      "caster_br"
+     ],
+     "on": "base_front",
+     "from": "-z",
+     "up": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Stand the sleeves on the deck",
+   "note": "Set them upright with their pin holes facing the door side.\nTack, check plumb both ways, then weld.",
+   "moves": [
+    {
+     "add": [
+      "sleeve_l",
+      "sleeve_r"
+     ],
+     "on": "deck",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    }
+   ]
+  },
+  {
+   "title": "Weld the shelf",
+   "note": "Weld the frame, the sheet on top and the strike under the front rail.",
+   "moves": [
+    {
+     "add": [
+      "shelf_left",
+      "shelf_right"
+     ],
+     "on": "shelf_front",
+     "from": "+y"
+    },
+    {
+     "add": "shelf_bow",
+     "on": "shelf_left",
+     "from": "+y"
+    },
+    {
+     "add": "shelf_sheet",
+     "on": "shelf_front",
+     "from": "+z"
+    },
+    {
+     "add": "strike_low",
+     "on": "shelf_front",
+     "from": "-z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    }
+   ]
+  },
+  {
+   "title": "Slide the shelf down the sleeves",
+   "note": "Block it level, with its top {shelf_sheet.zmax - deck.zmax as length} above the deck.\nWeld it to both sleeves.",
+   "moves": [
+    {
+     "add": "shelf_front",
+     "on": "sleeve_l",
+     "from": "+z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints(shelf_sheet, sleeve_l) + joints(shelf_sheet, sleeve_r)"
+    }
+   ]
+  },
+  {
+   "title": "Weld the counter top",
+   "note": "Weld the frame, then the sheet on top.",
+   "moves": [
+    {
+     "add": [
+      "counter_left",
+      "counter_right"
+     ],
+     "on": "counter_front",
+     "from": "+y"
+    },
+    {
+     "add": "counter_bow",
+     "on": "counter_left",
+     "from": "+y"
+    },
+    {
+     "add": "counter_long",
+     "on": "counter_left",
+     "from": "+z"
+    },
+    {
+     "add": "counter_mid_a",
+     "on": "counter_front",
+     "from": "+z"
+    },
+    {
+     "add": "counter_mid_b",
+     "on": "counter_long",
+     "from": "+z"
+    },
+    {
+     "add": "counter_sheet",
+     "on": "counter_front",
+     "from": "+z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    }
+   ]
+  },
+  {
+   "title": "Slide the counter down the sleeves",
+   "note": "Level it with its aluminum top {counter_sheet.zmax - deck.zmax as length} above the deck.\nWeld it to both sleeves from below.",
+   "moves": [
+    {
+     "add": "counter_front",
+     "on": "sleeve_l",
+     "from": "+z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints(counter_sheet, sleeve_l) + joints(counter_sheet, sleeve_r)"
+    }
+   ]
+  },
+  {
+   "title": "Glue on the white counter skin",
+   "note": "Drop it over the sleeves and press it flat while the adhesive cures.",
+   "moves": [
+    {
+     "add": "counter_skin",
+     "on": "counter_sheet",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Weld the cabinet floor and stubs",
+   "note": "Weld the floor frame on its sheet and add the strike.\nHold the stubs square with their bolt holes facing the door side.",
+   "moves": [
+    {
+     "add": "floor_front",
+     "on": "cabinet_floor",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "floor_left",
+      "floor_right"
+     ],
+     "on": "cabinet_floor",
+     "from": "+z"
+    },
+    {
+     "add": "floor_bow",
+     "on": "cabinet_floor",
+     "from": "+z"
+    },
+    {
+     "add": "strike_up",
+     "on": "floor_front",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "stub_l",
+      "stub_r"
+     ],
+     "on": "cabinet_floor",
+     "from": "-z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    }
+   ]
+  },
+  {
+   "title": "Weld on the cabinet roof",
+   "note": "Weld the roof frame under its sheet, then set it on the stubs.",
+   "moves": [
+    {
+     "add": [
+      "roof_left",
+      "roof_right"
+     ],
+     "on": "roof_front",
+     "from": "+y"
+    },
+    {
+     "add": "roof_bow",
+     "on": "roof_left",
+     "from": "+y"
+    },
+    {
+     "add": "cabinet_roof",
+     "on": "roof_front",
+     "from": "+z"
+    },
+    {
+     "add": "roof_front",
+     "on": "stub_l",
+     "from": "+z"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    }
+   ]
+  },
+  {
+   "title": "Fit the fresh water tank",
+   "note": "Slide it in from the door side, against the kick bar.\nFasten its bracket to the deck once the tank is in place.",
+   "moves": [
+    {
+     "add": "fresh_tank",
+     "on": "deck",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "0.5 in"
+     ]
+    },
+    {
+     "add": "tank_bracket",
+     "on": "deck",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the lower panels",
+   "note": "Peel off the film and set each panel against its kick bar.\nTwo people should bend the customer panel round.",
+   "moves": [
+    {
+     "add": "panel_low_left",
+     "on": "kick_left",
+     "from": "-x"
+    },
+    {
+     "add": "panel_low_right",
+     "on": "kick_right",
+     "from": "+x"
+    },
+    {
+     "add": "panel_low_bow",
+     "on": "kick_bow",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the lower trim",
+   "note": "Clamp the corners and strips over the panel edges.\nDrill through each hole into the frame, then fit a screw, washer and nut.",
+   "moves": [
+    {
+     "add": "cf_low_l",
+     "on": "panel_low_left",
+     "from": [
+      -1,
+      -1,
+      0
+     ]
+    },
+    {
+     "add": "cf_low_r",
+     "on": "panel_low_right",
+     "from": [
+      1,
+      -1,
+      0
+     ]
+    },
+    {
+     "add": "cb_low_l",
+     "on": "panel_low_left",
+     "from": [
+      -1,
+      1,
+      0
+     ]
+    },
+    {
+     "add": "cb_low_r",
+     "on": "panel_low_right",
+     "from": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "add": [
+      "ss_low_l_bot",
+      "ss_low_l_top"
+     ],
+     "on": "panel_low_left",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "ss_low_r_bot",
+      "ss_low_r_top"
+     ],
+     "on": "panel_low_right",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "sb_low_bot",
+      "sb_low_top"
+     ],
+     "on": "panel_low_bow",
+     "from": "+y"
+    },
+    {
+     "add": "sc_cfs_low_l",
+     "on": "cf_low_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cbs_low_l",
+     "on": "cb_low_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_ss_low_l_bot",
+     "on": "ss_low_l_bot",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_ss_low_l_top",
+     "on": "ss_low_l_top",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cfs_low_r",
+     "on": "cf_low_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cbs_low_r",
+     "on": "cb_low_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_ss_low_r_bot",
+     "on": "ss_low_r_bot",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_ss_low_r_top",
+     "on": "ss_low_r_top",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cff_low_l",
+     "on": "cf_low_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cff_low_r",
+     "on": "cf_low_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cbf_low_l",
+     "on": "cb_low_l",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cbf_low_r",
+     "on": "cb_low_r",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_sb_low_bot",
+     "on": "sb_low_bot",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_sb_low_top",
+     "on": "sb_low_top",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the cabinet panels and lights",
+   "note": "Run the LED strip round the inside of the customer panel first.",
+   "moves": [
+    {
+     "add": "panel_up_left",
+     "on": "floor_left",
+     "from": "-x"
+    },
+    {
+     "add": "panel_up_right",
+     "on": "floor_right",
+     "from": "+x"
+    },
+    {
+     "add": "led_strip",
+     "on": "floor_bow",
+     "from": "+y"
+    },
+    {
+     "add": "panel_up_bow",
+     "on": "floor_bow",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the cabinet trim",
+   "note": "Fit it as you did the lower trim. Go gently: over-tight screws crack acrylic.",
+   "moves": [
+    {
+     "add": "cf_up_l",
+     "on": "panel_up_left",
+     "from": [
+      -1,
+      -1,
+      0
+     ]
+    },
+    {
+     "add": "cf_up_r",
+     "on": "panel_up_right",
+     "from": [
+      1,
+      -1,
+      0
+     ]
+    },
+    {
+     "add": "cb_up_l",
+     "on": "panel_up_left",
+     "from": [
+      -1,
+      1,
+      0
+     ]
+    },
+    {
+     "add": "cb_up_r",
+     "on": "panel_up_right",
+     "from": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "add": [
+      "ss_up_l_bot",
+      "ss_up_l_top"
+     ],
+     "on": "panel_up_left",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "ss_up_r_bot",
+      "ss_up_r_top"
+     ],
+     "on": "panel_up_right",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "sb_up_bot",
+      "sb_up_top"
+     ],
+     "on": "panel_up_bow",
+     "from": "+y"
+    },
+    {
+     "add": "sc_cfs_up_l",
+     "on": "cf_up_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cbs_up_l",
+     "on": "cb_up_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_ss_up_l_bot",
+     "on": "ss_up_l_bot",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_ss_up_l_top",
+     "on": "ss_up_l_top",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cfs_up_r",
+     "on": "cf_up_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cbs_up_r",
+     "on": "cb_up_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_ss_up_r_bot",
+     "on": "ss_up_r_bot",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_ss_up_r_top",
+     "on": "ss_up_r_top",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cff_up_l",
+     "on": "cf_up_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cff_up_r",
+     "on": "cf_up_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cbf_up_l",
+     "on": "cb_up_l",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_cbf_up_r",
+     "on": "cb_up_r",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_sb_up_bot",
+     "on": "sb_up_bot",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sc_sb_up_top",
+     "on": "sb_up_top",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Apply the logos",
+   "note": "The big S goes on the lower customer panel, and the wordmark on the lit one above.\nSqueegee outward, then peel the transfer tape.",
+   "moves": [
+    {
+     "add": "mark_left",
+     "on": "panel_up_left",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "mark_right",
+     "on": "panel_up_right",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "mark_customer",
+     "on": "panel_low_bow",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "word_customer",
+     "on": "panel_up_bow",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Weld the hinges to the doors",
+   "note": "Weld one hinge leaf to each door.\nStick the black strip round the edge once it cools.",
+   "moves": [
+    {
+     "add": "hinge_low_l_leaf",
+     "on": "door_low_left",
+     "from": "+y"
+    },
+    {
+     "add": "hinge_low_r_leaf",
+     "on": "door_low_right",
+     "from": "+y"
+    },
+    {
+     "add": "hinge_up_l_leaf",
+     "on": "door_up_left",
+     "from": "+y"
+    },
+    {
+     "add": "hinge_up_r_leaf",
+     "on": "door_up_right",
+     "from": "+y"
+    },
+    {
+     "tool": "welder",
+     "on": "joints"
+    },
+    {
+     "add": "gasket_low_left",
+     "on": "door_low_left",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "gasket_low_right",
+     "on": "door_low_right",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "gasket_up_left",
+     "on": "door_up_left",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "gasket_up_right",
+     "on": "door_up_right",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Set in the three-bowl sink",
+   "note": "Work from the open door side. Run silicone under the rim, then lower the sink into the shelf.",
+   "moves": [
+    {
+     "add": "triple_sink",
+     "on": "shelf_sheet",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "5.2 in"
+     ]
+    },
+    {
+     "add": [
+      "strainer_0",
+      "strainer_1",
+      "strainer_2"
+     ],
+     "on": "triple_sink",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "-1.4 in"
+     ]
+    },
+    {
+     "add": [
+      "faucet_shelf",
+      "sprayer"
+     ],
+     "on": "shelf_sheet",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "2.5 in"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Set in the hand sink",
+   "note": "Seal the rim with silicone. Tighten the faucet from below.",
+   "moves": [
+    {
+     "add": "hand_sink",
+     "on": "counter_skin",
+     "from": "+z"
+    },
+    {
+     "add": "strainer_hand",
+     "on": "hand_sink",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "-1.4 in"
+     ]
+    },
+    {
+     "add": "faucet_hand",
+     "on": "counter_skin",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Mount the pump and heater",
+   "note": "Screw the pump and heater to the board, then hang it under the shelf.",
+   "moves": [
+    {
+     "add": [
+      "pump",
+      "water_heater"
+     ],
+     "on": "equipment_board",
+     "from": "-z"
+    },
+    {
+     "add": "equipment_board",
+     "on": "shelf_sheet",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "-3.2 in"
+     ]
+    },
+    {
+     "add": "water_inlet",
+     "on": "pump",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Roll in the waste tank and drain",
+   "note": "Fit the wheels, slide the tank in, then push on and clamp the hoses.",
+   "moves": [
+    {
+     "add": "wheel_front",
+     "on": "waste_tank",
+     "from": "-y"
+    },
+    {
+     "add": "wheel_back",
+     "on": "waste_tank",
+     "from": "+y"
+    },
+    {
+     "add": "waste_tank",
+     "on": "deck",
+     "from": "-y"
+    },
+    {
+     "add": "drain_tee_tank",
+     "on": "waste_tank",
+     "from": "+z"
+    },
+    {
+     "add": "drain_elbow",
+     "on": "strainer_0",
+     "from": "-y"
+    },
+    {
+     "add": "drain_tee_1",
+     "on": "strainer_1",
+     "from": "-y"
+    },
+    {
+     "add": "drain_tee_2",
+     "on": "strainer_2",
+     "from": "-y"
+    },
+    {
+     "add": "drain_hose",
+     "on": "drain_tee_1",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Mount the outlets and grommets",
+   "note": "Leave the cart unplugged.\nHave a licensed electrician size and wire this, with GFCI protection at the supply end.\nPut the heater on its own circuit, sized from its label, and ground the base and the cabinet.",
+   "moves": [
+    {
+     "add": [
+      "outlets_high",
+      "outlets_low"
+     ],
+     "on": "panel_low_left",
+     "from": "-y",
+     "slide": [
+      "2 in",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "outlet_cabinet",
+     "on": "panel_up_left",
+     "from": "-y",
+     "slide": [
+      "2 in",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "grommet_counter",
+     "on": "counter_skin",
+     "from": "+z"
+    },
+    {
+     "add": "grommet_shelf",
+     "on": "shelf_sheet",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "1 in"
+     ]
+    },
+    {
+     "add": "grommet_cabinet",
+     "on": "cabinet_floor",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "2 in"
+     ]
+    },
+    {
+     "add": [
+      "led_driver",
+      "power_brick"
+     ],
+     "on": "cabinet_floor",
+     "from": "-y",
+     "slide": [
+      "3 in",
+      0,
+      "2 in"
+     ]
+    },
+    {
+     "add": "canopy_light",
+     "on": "cabinet_floor",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "cabinet_light_l",
+      "cabinet_light_r"
+     ],
+     "on": "counter_sheet",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "-2 in"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hang the lower doors",
+   "note": "Leave an even gap in the middle. Rivet the hinges to the corner trim.",
+   "moves": [
+    {
+     "add": "hinge_low_l_frame",
+     "on": "cf_low_l",
+     "from": "-y"
+    },
+    {
+     "add": "hinge_low_r_frame",
+     "on": "cf_low_r",
+     "from": "-y"
+    },
+    {
+     "add": "door_low_left",
+     "on": "hinge_low_l_frame",
+     "from": "-y"
+    },
+    {
+     "add": "door_low_right",
+     "on": "hinge_low_r_frame",
+     "from": "-y"
+    },
+    {
+     "tool": "rivet_gun",
+     "on": "hinge_low_l_frame + hinge_low_r_frame"
+    }
+   ]
+  },
+  {
+   "title": "Hang the cabinet doors",
+   "note": "Do this on the bench, before the cabinet goes up.",
+   "moves": [
+    {
+     "add": "hinge_up_l_frame",
+     "on": "cf_up_l",
+     "from": "-y"
+    },
+    {
+     "add": "hinge_up_r_frame",
+     "on": "cf_up_r",
+     "from": "-y"
+    },
+    {
+     "add": "door_up_left",
+     "on": "hinge_up_l_frame",
+     "from": "-y"
+    },
+    {
+     "add": "door_up_right",
+     "on": "hinge_up_r_frame",
+     "from": "-y"
+    },
+    {
+     "tool": "rivet_gun",
+     "on": "hinge_up_l_frame + hinge_up_r_frame"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two latches",
+   "note": "Set each latch in the right-hand door so that it catches its strike.",
+   "moves": [
+    {
+     "add": "latch_low",
+     "on": "door_low_right",
+     "from": "-y"
+    },
+    {
+     "add": "latch_up",
+     "on": "door_up_right",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Pin the posts in the sleeves",
+   "note": "Use pins that lock: in this model nothing else stops the posts dropping.\nLine up the holes and push each pin right through.\nTie its lanyard round the sleeve.",
+   "moves": [
+    {
+     "add": "post_l",
+     "on": "sleeve_l",
+     "from": "+z"
+    },
+    {
+     "add": "post_r",
+     "on": "sleeve_r",
+     "from": "+z"
+    },
+    {
+     "add": "lanyard_l",
+     "on": "sleeve_l",
+     "from": "+z"
+    },
+    {
+     "add": "lanyard_r",
+     "on": "sleeve_r",
+     "from": "+z"
+    },
+    {
+     "add": "pin_l",
+     "on": "sleeve_l",
+     "from": "-y"
+    },
+    {
+     "add": "pin_r",
+     "on": "sleeve_r",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Lift the cabinet onto the posts",
+   "note": "Lock the casters. Use a lift or several people: it weighs about {cabinet_floor.mass + cabinet_roof.mass + floor_front.mass + floor_bow.mass + floor_left.mass * 2 + roof_front.mass + roof_bow.mass + roof_left.mass * 2 + stub_l.mass * 2 + panel_up_bow.mass + panel_up_left.mass * 2 + door_up_left.mass + door_up_right.mass + cf_up_l.mass * 2 + cb_up_l.mass * 2 + sb_up_bot.mass * 2 + ss_up_l_bot.mass * 4 as mass:0} before its fittings.\nBolt it before anyone lets go.",
+   "moves": [
+    {
+     "add": "cabinet_floor",
+     "on": "post_l",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bolt_l",
+      "bolt_r"
+     ],
+     "on": "stub_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Run the power cord",
+   "note": "Pass it through the grommets, with slack so the cabinet can lift off.",
+   "moves": [
+    {
+     "add": "power_cord",
+     "on": "grommet_counter",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fill and test it",
+   "note": "Check for leaks with clean water before you plug in.\nHave the electrician test the frame's ground and the GFCI.\nRun water until the air is out before you switch on the heater.\nThen check that the braked wheels hold.",
+   "do": {
+    "tool": "faucet",
+    "on": "faucet_hand"
+   }
+  }
+ ],
+ "flexible": [
+  "latch_low",
+  "latch_up",
+  "power_cord",
+  "drain_hose",
+  "lanyard_l",
+  "lanyard_r",
+  "panel_low_bow",
+  "panel_up_bow",
+  "sb_low_bot",
+  "sb_low_top",
+  "sb_up_bot",
+  "sb_up_top",
+  "led_strip"
+ ]
+}

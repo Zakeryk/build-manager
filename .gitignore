@@ -1,0 +1,8 @@
+# Claude sessions hold private data: never commit them
+builds/*/sessions/
+.trash/
+.open.command
+.upload*
+*.part
+*.tmp
+.DS_Store

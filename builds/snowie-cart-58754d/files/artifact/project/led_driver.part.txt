@@ -1,0 +1,11 @@
+partdown 3
+part "LED driver" {
+  material "LED driver" (density: 1400 kg/m3)
+  color "#f2f2f0"
+  bought
+  designation "LED power supply, white, about 6 x 1.5 x 1.2 in"
+  // rough: Its label isn't readable.
+  sketch plan on xy { box = rect(1.4 inch, 6 inch, corner: 0.15 inch) }
+  box = extrude(plan, 1.2 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Snowie wordmark" {
+  material "Holographic vinyl" (density: 1400 kg/m3)
+  color "#e3d6e6"
+  made by cut then "vinyl transfer"
+  or made by laser then "vinyl transfer"
+  designation "Cut vinyl wordmark, about 24 in wide, cut from the wordmark artwork"
+  // rough: The customer face of the cabinet isn't in any photo, so the size and height are scaled from the word showing through from inside.
+  // Thin film that follows the bow
+  sketch film_plan on xy(-5 inch) { film = path([-14 inch, 15.0104 inch], arc([14 inch, 15.0104 inch], through: [0, 15.5 inch]), line([14 inch, 15.0305 inch]), arc([-14 inch, 15.0305 inch], through: [0, 15.52 inch])) }
+  film = extrude(film_plan, 11 inch)
+  // The real SNOWIE wordmark, which reads right from the customer side
+  sketch art on xz { word = mirror(import("snowie_wordmark.svg", width: 25 inch, at: [0, 0.55 inch]), across: y) }
+  word = cut(art, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Quick-release pin" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+  designation "Quick-release pin 3/8 x 4 in, with pull ring"
+  // rough: Size assumed.
+  // Pin through the sleeve and the tube, along y
+  sketch shank_plan on xz(2 inch) { shank = circle(d: 0.375 inch) }
+  shank = extrude(shank_plan, 4 inch, down: true)
+  // Pull ring
+  ring = tube(along: spline([[0, -1.9 inch, 0], [0.55 inch, -1.9 inch, -0.55 inch], [0, -1.9 inch, -1.1 inch], [-0.55 inch, -1.9 inch, -0.55 inch], [0, -1.9 inch, 0]]), d: 0.1 inch)
+  // The way that it pulls out
+  frame out = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

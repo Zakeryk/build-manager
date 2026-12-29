@@ -1,0 +1,29 @@
+partdown 3
+part "Sliding post tube" {
+  material "6061-T6"
+  color "#bfc3c6"
+  made by saw then drill
+  or made by laser
+  designation "6061-T6 round tube 3 in OD x 1/8 in wall, {length:in} in long"
+  // rough: OD is scaled from the tape photo. The wall and the hidden lengths inside the sleeves are assumed.
+  param length = 47 inch in 30..60 inch "Length"
+  param od = 3 inch in 2..4 inch "Outside diameter"
+  param wall = 0.125 inch in 0.06..0.25 inch "Wall"
+  // Tube that slips into the sleeve below and the stub above
+  sketch section on xy { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(section, length)
+  // Second pin hole, seen just below the upper stub in the photos: it holds the top lowered
+  frame lowered = place(origin: [0, -od / 2, 29.75 inch], z: [0, -1, 0])
+  lowered_hole = hole(lowered, at: [0, 0], d: 0.4 inch)
+  // Two assumed holes on the customer side for the screws that hold the shock's seat
+  frame seat_side = place(origin: [od / 4, od * 0.4330127, 17.9 inch], z: [0.5, 0.8660254, 0])
+  sketch seat_plan on seat_side { seat = circle(d: 0.26 inch) }
+  seat_hole = cut(seat_plan, depth: 0.4 inch)
+  seat_hole_b = spin(seat_hole, count: 2, step: 60 deg, about: z)
+  // Holes for the raised pin position and the bolt above
+  frame low = place(origin: [0, -od / 2, 7.875 inch], z: [0, -1, 0])
+  pin_hole = hole(low, at: [0, 0], d: 0.4 inch)
+  frame high = place(origin: [0, -od / 2, 32.875 inch], z: [0, -1, 0])
+  bolt_hole = hole(high, at: [0, 0], d: 0.4 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

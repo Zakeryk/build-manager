@@ -1,0 +1,12 @@
+partdown 3
+part "Side panel cleat" {
+  material "6061-T6"
+  color "#c4c8cc"
+  made by saw then drill then weld
+  designation "Aluminum flat bar 1.5 x 1/8 in"
+  // rough: Seen only from inside, so it could be the leg of an angle.
+  // Upright strip that the side panel bolts to
+  sketch plan on xy(6.75 inch) { bar = rect(0.12 inch, 25.6 inch, center: [29.865 inch, -0.3 inch]) }
+  bar = extrude(plan, 1.5 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

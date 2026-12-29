@@ -1,0 +1,11 @@
+partdown 3
+part "Power cord" {
+  material "Rubber cord" (density: 1300 kg/m3)
+  color "#1d1f21"
+  bought
+  designation "Black power cord, about 8 ft, counter box to cabinet, with slack for the sliding top"
+  // rough: The path is taken from the photos. A real cord hangs a little differently.
+  // The fixed end, from the outlet box up through the shelf. The slack loop under the counter isn't drawn
+  cord = tube(along: spline([[-27.55 inch, -8 inch, 22.3 inch], [-27 inch, -6.8 inch, 22.6 inch], [-26.45 inch, -5.3 inch, 24 inch], [-26.4 inch, -4.82 inch, 26.5 inch], [-26.4 inch, -4.82 inch, 31 inch], [-26.4 inch, -4.82 inch, 36 inch]]), d: 0.36 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
